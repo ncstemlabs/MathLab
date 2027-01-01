@@ -9,6 +9,7 @@ import {
   type Pt,
 } from "@/lib/geometry";
 import type { GeometryFigure } from "@/lib/quiz";
+import { TrigFigureView } from "@/components/graph/TrigQuizFigure";
 
 const W = 440;
 const H = 280;
@@ -354,5 +355,8 @@ export function GeometryFigureView({ figure }: { figure: GeometryFigure }) {
   if (figure.kind === "vertical-angles") return <VerticalAnglesFigure {...figure} />;
   if (figure.kind === "parallel-angles") return <ParallelAnglesFigure {...figure} />;
   if (figure.kind === "triangle-angles") return <TriangleAnglesFigure {...figure} />;
+  if (figure.kind === "trig-right" || figure.kind === "trig-similar") {
+    return <TrigFigureView figure={figure} />;
+  }
   return <ExteriorAngleFigure {...figure} />;
 }

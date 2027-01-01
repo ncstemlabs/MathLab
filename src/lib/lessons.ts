@@ -277,7 +277,121 @@ export const GEOMETRY_LESSON: LessonDefinition = {
   ],
 };
 
-export const LESSONS: LessonDefinition[] = [QUADRATICS_LESSON, EXPONENTS_LESSON, GEOMETRY_LESSON];
+export const TRIG_LESSON: LessonDefinition = {
+  id: "right-triangles",
+  slug: "right-triangles",
+  number: "04",
+  subjectId: "trigonometry",
+  subject: "Geometry / Trigonometry",
+  title: "Right Triangles & Trigonometric Ratios",
+  shortTitle: "Right Triangles",
+  description:
+    "Discover how the sides and angles of right triangles reveal the foundations of trigonometry.",
+  duration: "50 min",
+  difficulty: "Beginner → Intermediate",
+  level: "Core",
+  methodLabel: "Your ten-section roadmap",
+  objectives: [
+    "Identify the legs, hypotenuse, and right angle of a right triangle",
+    "Use the Pythagorean theorem to find missing sides",
+    "Explain why similar triangles have proportional sides",
+    "Understand what sine, cosine, and tangent represent",
+    "Use the SOH-CAH-TOA mnemonic to choose a ratio",
+    "Calculate missing side lengths in right triangles",
+    "Calculate missing angles with inverse trigonometric functions",
+    "Explain how angles affect trigonometric ratios, including 30°, 45°, and 60°",
+    "Apply right-triangle trigonometry to real-world problems",
+  ],
+  parts: [
+    {
+      id: "right-triangles",
+      number: "01",
+      title: "Understanding Right Triangles",
+      label: "Parts & angles",
+      summary:
+        "The right angle, legs, and hypotenuse, plus how opposite and adjacent depend on the reference angle and why the acute angles add to 90°.",
+    },
+    {
+      id: "pythagorean",
+      number: "02",
+      title: "The Pythagorean Theorem",
+      label: "Proof & lab",
+      summary:
+        "Why a² + b² = c² works, shown with squares on the sides, plus an interactive laboratory that solves for any missing side.",
+    },
+    {
+      id: "similarity",
+      number: "03",
+      title: "Similar Triangles and Ratios",
+      label: "Why ratios work",
+      summary:
+        "An experiment with similar right triangles showing why each side ratio depends on the angle, not the triangle size.",
+    },
+    {
+      id: "ratios",
+      number: "04",
+      title: "The Three Trigonometric Ratios",
+      label: "Sine, cosine, tangent",
+      summary:
+        "Sine, cosine, and tangent with a live explorer, geometric meaning, SOH-CAH-TOA, and a 3–4–5 reference-angle example.",
+    },
+    {
+      id: "missing-sides",
+      number: "05",
+      title: "Finding Missing Sides",
+      label: "Step by step",
+      summary:
+        "How to choose the right ratio and four eight-step worked examples for missing legs and hypotenuses.",
+    },
+    {
+      id: "missing-angles",
+      number: "06",
+      title: "Finding Missing Angles",
+      label: "Inverse ratios",
+      summary:
+        "Inverse sine, cosine, and tangent in degree mode, why −1 is not a reciprocal, and an inverse-ratio explorer.",
+    },
+    {
+      id: "lab",
+      number: "07",
+      title: "Interactive Trigonometry Lab",
+      label: "Explorer · 5 parts",
+      summary:
+        "Drag a right triangle, identify sides, read live ratios, vary an angle with a fixed hypotenuse, and derive the special-angle ratios.",
+    },
+    {
+      id: "applications",
+      number: "08",
+      title: "Real-World Applications",
+      label: "In context",
+      summary:
+        "Angles of elevation and depression, navigation and surveying, and ramp design, each with a diagram and full solution.",
+    },
+    {
+      id: "test",
+      number: "09",
+      title: "Knowledge Check",
+      label: "13 questions",
+      summary:
+        "Thirteen multiple-choice, numerical, and diagram-based questions with immediate feedback and explanations.",
+    },
+    {
+      id: "reference",
+      number: "10",
+      title: "Formula Reference",
+      label: "Recap & formulas",
+      summary:
+        "A recap, an accessible formula sheet with special angles, a Unit Circle preview, and your completion button.",
+    },
+  ],
+};
+
+export const LESSONS: LessonDefinition[] = [
+  QUADRATICS_LESSON,
+  EXPONENTS_LESSON,
+  GEOMETRY_LESSON,
+  TRIG_LESSON,
+];
 
 export function getLesson(id: string): LessonDefinition | undefined {
   return LESSONS.find((lesson) => lesson.id === id || lesson.slug === id);
@@ -344,7 +458,12 @@ export const SUBJECTS: Subject[] = [
     blurb: "How angles connect to lengths, circles, and waves.",
     mark: "∿",
     lessons: [
-      { title: "Right Triangles & Ratios", status: "upcoming" },
+      {
+        title: "Right Triangles & Trigonometric Ratios",
+        status: "available",
+        lessonId: "right-triangles",
+        note: "Full lesson · 50 min",
+      },
       { title: "The Unit Circle", status: "upcoming" },
       { title: "Graphs of Sine & Cosine", status: "upcoming" },
     ],
@@ -393,7 +512,7 @@ export type SubjectId = (typeof SUBJECT_IDS)[number];
 export const SUBJECT_LESSON_MAP: Record<SubjectId, string[]> = {
   algebra: ["quadratics", "exponents-logarithms"],
   geometry: ["angles-triangles"],
-  trigonometry: [],
+  trigonometry: ["right-triangles"],
   calculus: [],
   "probability-statistics": [],
   "linear-algebra": [],

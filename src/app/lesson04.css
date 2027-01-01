@@ -1,0 +1,456 @@
+/* ==========================================================================
+   Lesson 04: Right Triangles & Trigonometric Ratios
+   All rules are scoped with .trig-* prefixes or under .trig-section so they
+   never change Lessons 01–03 or the shared quiz, lab, and reference styles.
+   ========================================================================== */
+
+:root {
+  --trig-opposite: #946000;
+  --trig-adjacent: #2f63c9;
+  --trig-hypotenuse: #0b7552;
+  --trig-theta: #c23f63;
+}
+
+html[data-theme="dark"] {
+  --trig-opposite: #ffc46b;
+  --trig-adjacent: #7ea6ff;
+  --trig-hypotenuse: #4fd6a4;
+  --trig-theta: #ff8fab;
+}
+
+/* ---------- Shared pieces ---------- */
+
+.trig-section { gap: 26px; }
+.trig-subtitle { margin: 4px 0 0; }
+
+.trig-tone-opposite,
+.trig-section .trig-tone-opposite { color: var(--trig-opposite); }
+.trig-tone-adjacent,
+.trig-section .trig-tone-adjacent { color: var(--trig-adjacent); }
+.trig-tone-hypotenuse,
+.trig-section .trig-tone-hypotenuse { color: var(--trig-hypotenuse); }
+
+.trig-fig { display: block; width: 100%; height: auto; }
+.trig-fig text { font-family: var(--font-text); font-variant-numeric: tabular-nums; }
+
+.trig-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.trig-pair-item { margin: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.trig-pair-caption { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--canvas-muted); text-align: center; }
+.trig-pair-quiz { max-width: 460px; margin: 0 auto; gap: 4px; align-items: center; }
+.trig-pair-quiz .trig-fig { max-width: 240px; margin: 0 auto; }
+.trig-static-pair { padding: 14px 12px 10px; margin-top: 4px; }
+
+.trig-canvas-card { padding: 10px 10px 6px; border-radius: 20px; display: flex; flex-direction: column; gap: 4px; min-width: 0; box-shadow: var(--shadow-sm); }
+.trig-canvas-card .diagram-head { padding: 2px 6px 4px; }
+.trig-canvas-hint { padding: 6px 6px 2px; margin: 0; font-size: 0.8rem; line-height: 1.55; color: var(--canvas-muted); }
+.trig-canvas-hint strong { color: var(--canvas-text); }
+
+.trig-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 8px 8px 4px; border-top: 1px solid var(--canvas-border); margin-top: 2px; }
+.trig-legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--canvas-muted); }
+.trig-legend-item i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: 0 0 9px; }
+.trig-legend-item b { color: var(--canvas-text); }
+
+.trig-toggle-row,
+.trig-ratio-tabs,
+.trig-angle-presets,
+.trig-mode-row,
+.trig-lab-presets,
+.trig-special-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.trig-mode-row { margin-bottom: 2px; }
+.trig-toggle { min-height: 38px; }
+.trig-section .geo-toggle { line-height: 1.25; }
+.trig-section .calc-example.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+.trig-chip-btn { cursor: pointer; }
+.trig-section .geo-formula-chip { background: var(--surface); max-width: 100%; overflow-x: auto; }
+
+.trig-component-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.trig-component-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.trig-component-grid .component-card { min-width: 0; height: 100%; }
+.trig-component-grid .component-card .katex-display { margin: 0.3em 0 0; overflow-x: auto; overflow-y: hidden; font-size: 0.92em; }
+
+.trig-explorer { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 18px; align-items: start; }
+.trig-explorer-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+.trig-note-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; line-height: 1.62; color: var(--text-2); min-width: 0; }
+.trig-note-card p { margin: 0; }
+.trig-note-card strong { color: var(--text); }
+.trig-note-card .katex { font-size: 0.98em; }
+
+.trig-side-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.trig-side-list li { display: flex; gap: 10px; align-items: flex-start; }
+.trig-side-dot { flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
+.trig-side-name { display: block; font-weight: 700; font-size: 0.9rem; }
+.trig-side-desc { display: block; font-size: 0.82rem; line-height: 1.5; color: var(--text-2); }
+
+.trig-sum-display { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 10px; }
+.trig-sum-cell { flex: 1 1 74px; display: flex; flex-direction: column; gap: 2px; min-width: 70px; padding: 7px 9px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+.trig-sum-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+.trig-sum-cell strong { font-family: var(--font-display); font-size: 1.15rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.trig-sum-op { align-self: center; color: var(--muted); font-weight: 700; font-size: 0.95rem; }
+
+/* Worked cards used across the lesson */
+
+.trig-worked-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.trig-worked-grid .worked-card { height: 100%; }
+.trig-worked-note { font-size: 0.82rem; line-height: 1.55; color: var(--muted); margin: 0; }
+.trig-worked-summary { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; font-size: 0.9rem; line-height: 1.62; color: var(--text-2); }
+.trig-worked-summary strong { color: var(--text); }
+.trig-worked-figure { padding: 8px; border-radius: 16px; }
+.trig-section .worked-answer { flex-wrap: wrap; gap: 6px 12px; overflow-x: auto; }
+.trig-section .worked-answer .katex { font-size: 1.05em; }
+.trig-section .worked-steps .katex-display { margin: 0.3em 0; overflow-x: auto; overflow-y: hidden; }
+
+/* ---------- Section 01: Understanding Right Triangles ---------- */
+
+/* Component cards reuse the shared .component-card surface; spacing is already defined there. */
+
+/* ---------- Section 02: Pythagorean theorem ---------- */
+
+.trig-proof { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 20px; align-items: start; }
+.trig-proof-svg { display: block; width: 100%; height: auto; max-width: 430px; margin: 0 auto; }
+.trig-proof-svg text { font-family: var(--font-text); font-variant-numeric: tabular-nums; }
+.trig-proof-steps { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; box-shadow: var(--shadow-sm); }
+.trig-proof-head { display: flex; }
+.trig-proof-explain { font-size: 0.96rem; line-height: 1.65; color: var(--text-2); margin: 0; min-height: 3.1em; }
+.trig-proof-equation { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; overflow-x: auto; }
+.trig-proof-equation .katex-display { margin: 0.1em 0; }
+.trig-proof-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.trig-proof-controls .button { min-height: 38px; padding: 0 14px; font-size: 0.86rem; }
+.trig-step-dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.trig-step-dot { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--muted); font-family: var(--font-text); font-weight: 700; font-size: 0.78rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; font-variant-numeric: tabular-nums; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.trig-step-dot:hover { border-color: var(--accent); color: var(--accent); }
+.trig-step-dot.is-done { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.trig-step-dot.is-active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.trig-step-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.trig-proof-note { font-size: 0.84rem; line-height: 1.6; color: var(--muted); margin: 0; }
+
+.trig-pyth-lab { display: flex; flex-direction: column; gap: 14px; }
+.trig-lab-two { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 18px; align-items: start; }
+.trig-side-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+.trig-calc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-sm); min-width: 0; }
+.trig-calc-card.is-invalid { border-color: rgba(179, 50, 69, 0.35); }
+.trig-calc-title { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; letter-spacing: -0.015em; margin: 0; }
+.trig-calc-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.trig-calc-steps li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.trig-calc-steps .katex-display,
+.trig-calc-card .katex-display { margin: 0.15em 0; overflow-x: auto; overflow-y: hidden; }
+.trig-calc-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.trig-result-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
+.trig-result-label { font-size: 0.84rem; font-weight: 650; color: var(--text-2); }
+.trig-result-value { font-family: var(--font-display); font-size: 1.35rem; font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.trig-calc-note { font-size: 0.84rem; line-height: 1.6; color: var(--text-2); margin: 0; }
+.trig-calc-note .katex { font-size: 0.98em; }
+
+.trig-canvas-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 264px; padding: 22px; text-align: center; color: var(--canvas-text); background: rgba(255, 143, 171, 0.06); border: 1px dashed rgba(255, 143, 171, 0.4); border-radius: 14px; font-size: 0.9rem; line-height: 1.55; }
+.trig-canvas-placeholder strong { color: #ff8fab; font-size: 1rem; }
+.trig-canvas-placeholder span { color: var(--canvas-muted); max-width: 340px; }
+
+.trig-input-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.trig-field { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.trig-input-error { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(179, 50, 69, 0.25); border-radius: 12px; padding: 10px 12px; font-size: 0.88rem; line-height: 1.55; margin: 0; }
+
+/* ---------- Section 03: Similar triangles ---------- */
+
+.trig-sim-grid { display: flex; flex-direction: column; gap: 16px; }
+.trig-sim-grid .trig-side-stack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.trig-pair-readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.trig-pair-readout > div { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.trig-pair-readout-label { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+.trig-pair-readout-value { font-size: 0.82rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+.trig-ratio-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-sm); min-width: 0; overflow-x: auto; }
+.trig-ratio-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.trig-ratio-table th,
+.trig-ratio-table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.trig-ratio-table tbody tr:last-child th,
+.trig-ratio-table tbody tr:last-child td { border-bottom: none; }
+.trig-ratio-table thead th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 700; }
+.trig-ratio-table tbody th { font-weight: 650; }
+.trig-ratio-table td strong { display: block; font-weight: 750; font-size: 0.95rem; }
+.trig-ratio-name { display: block; font-weight: 650; font-size: 0.82rem; }
+.trig-ratio-tag { display: block; color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+.trig-ratio-frac { display: block; color: var(--text-2); font-size: 0.78rem; }
+.trig-formula-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0; }
+
+/* ---------- Section 04: The three ratios ---------- */
+
+.trig-ratio-live-name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.trig-ratio-live-name span { font-size: 0.7rem; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 750; }
+
+.trig-def-card { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px 22px; box-shadow: var(--shadow-sm); align-items: start; }
+.trig-def-main,
+.trig-def-example { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; min-width: 0; }
+.trig-def-example { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+.trig-def-formula { width: 100%; overflow-x: auto; }
+.trig-def-formula .katex-display,
+.trig-def-example .katex-display { margin: 0.2em 0; overflow-x: auto; overflow-y: hidden; }
+.trig-def-meaning { font-size: 0.92rem; line-height: 1.65; color: var(--text-2); margin: 0; }
+.trig-def-meaning strong { color: var(--text); }
+.trig-def-example-lead { font-size: 0.9rem; line-height: 1.6; color: var(--text-2); margin: 0; }
+.trig-def-check { font-size: 0.82rem; color: var(--muted); margin: 0; line-height: 1.6; }
+.trig-def-btn { min-height: 36px; padding: 0 12px; font-size: 0.82rem; }
+
+.trig-soh-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.trig-soh-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; box-shadow: var(--shadow-sm); min-width: 0; }
+.trig-soh-s { border-top: 3px solid var(--trig-opposite); }
+.trig-soh-c { border-top: 3px solid var(--trig-adjacent); }
+.trig-soh-t { border-top: 3px solid var(--trig-hypotenuse); }
+.trig-soh-letters { display: flex; gap: 10px; font-family: var(--font-display); font-size: 2rem; font-weight: 800; letter-spacing: 0.02em; line-height: 1; }
+.trig-soh-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+.trig-soh-expand { font-size: 0.86rem; color: var(--text-2); margin: 0; }
+.trig-soh-expand b { color: var(--text); }
+.trig-soh-note { font-size: 0.82rem; line-height: 1.55; color: var(--muted); margin: 0; }
+.trig-soh-card .katex-display { margin: 0.2em 0; overflow-x: auto; }
+
+.trig-ref-example { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px 22px; box-shadow: var(--shadow-sm); align-items: start; }
+.trig-ref-copy { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; min-width: 0; }
+.trig-ref-active { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--trig-theta); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 0.86rem; color: var(--text-2); }
+.trig-ref-active-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--muted); }
+.trig-ref-active strong { color: var(--text); font-size: 0.98rem; }
+.trig-ref-table-wrap { width: 100%; overflow-x: auto; }
+.trig-ref-figure { padding: 10px 10px 6px; }
+
+/* ---------- Section 05: Missing sides ---------- */
+
+.trig-choose-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.trig-choose-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; box-shadow: var(--shadow-sm); min-width: 0; }
+.trig-choose-pair { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.82rem; font-weight: 650; color: var(--text); margin: 0; }
+.trig-choose-pair span { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 9px; }
+.trig-choose-pair i { color: var(--muted); font-style: normal; font-weight: 700; }
+.trig-choose-card .katex-display { margin: 0.1em 0; overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+
+.trig-missing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.trig-missing-card { height: 100%; }
+.trig-eight-steps li p { font-size: 0.88rem; }
+
+/* ---------- Section 06: Missing angles ---------- */
+
+.trig-exponent-warning { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.trig-exponent-warning .callout { margin: 0; height: 100%; }
+.trig-inverse-explorer-wrap { display: flex; flex-direction: column; gap: 12px; }
+.trig-inverse-explorer { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+.trig-inverse-controls { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.trig-inverse-readout { gap: 12px; }
+.trig-inverse-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+.trig-deg-badge { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.74rem; font-weight: 750; letter-spacing: 0.02em; white-space: nowrap; }
+.trig-inverse-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.trig-inverse-card { height: 100%; }
+
+/* ---------- Section 07: Trigonometry Lab ---------- */
+
+.trig-lab-section { gap: 24px; }
+.trig-board-wrap { width: 100%; }
+.trig-board { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 14px; }
+.trig-board text { font-family: var(--font-text); font-variant-numeric: tabular-nums; }
+.trig-handle { cursor: grab; outline: none; touch-action: none; }
+.trig-board.is-dragging .trig-handle { cursor: grabbing; }
+.trig-handle:hover .trig-handle-ring { stroke: rgba(238, 243, 255, 0.55); }
+.trig-handle:focus-visible .trig-handle-ring { stroke: #eef3ff; stroke-width: 3; }
+.trig-lab-board-card { padding: 10px 10px 6px; }
+.trig-board-hint { padding: 8px 6px 4px; }
+
+.trig-lab-readout-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.trig-lab-metric { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); font-variant-numeric: tabular-nums; min-width: 0; }
+.trig-lab-metric.is-ref { border-color: var(--trig-theta); background: rgba(255, 143, 171, 0.12); }
+.trig-lab-metric-label { font-size: 0.73rem; font-weight: 650; color: var(--muted); line-height: 1.35; }
+.trig-lab-metric-label em { font-style: normal; font-weight: 600; color: var(--text-2); }
+.trig-lab-metric strong { font-size: 1.02rem; font-weight: 750; }
+.trig-reset-btn { min-height: 36px; padding: 0 12px; font-size: 0.82rem; align-self: flex-start; }
+
+.trig-side-id-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.trig-side-id-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); }
+.trig-side-id-row strong { display: block; font-size: 0.9rem; }
+.trig-side-id-row div > span { display: block; font-size: 0.8rem; line-height: 1.5; color: var(--text-2); margin-top: 2px; }
+.trig-side-id-badge { display: inline-flex; justify-content: center; padding: 5px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 750; text-align: center; }
+.trig-side-id-row.is-opposite { border-left: 4px solid var(--trig-opposite); }
+.trig-side-id-row.is-opposite .trig-side-id-badge { background: rgba(255, 181, 71, 0.16); color: var(--trig-opposite); }
+.trig-side-id-row.is-adjacent { border-left: 4px solid var(--trig-adjacent); }
+.trig-side-id-row.is-adjacent .trig-side-id-badge { background: rgba(95, 168, 255, 0.16); color: var(--trig-adjacent); }
+.trig-side-id-row.is-hypotenuse { border-left: 4px solid var(--trig-hypotenuse); }
+.trig-side-id-row.is-hypotenuse .trig-side-id-badge { background: rgba(61, 220, 151, 0.16); color: var(--trig-hypotenuse); }
+.trig-live-sentence { font-size: 0.88rem; line-height: 1.62; color: var(--text-2); background: var(--surface-2); border-radius: 12px; padding: 10px 12px; margin: 0; }
+.trig-live-sentence strong { color: var(--text); }
+
+.trig-live-ratio-list { display: flex; flex-direction: column; gap: 10px; }
+.trig-live-ratio { border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; background: var(--surface-2); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.trig-live-ratio-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.trig-live-ratio-name { font-weight: 750; font-size: 0.95rem; }
+.trig-live-ratio-name em { font-style: normal; font-size: 0.7rem; letter-spacing: 0.07em; color: var(--muted); margin-left: 4px; }
+.trig-live-ratio-head strong { font-family: var(--font-display); font-size: 1.15rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.trig-live-ratio .katex-display { margin: 0.1em 0; overflow-x: auto; overflow-y: hidden; }
+.trig-ratio-bar { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.trig-ratio-bar span { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.18s ease; }
+.trig-live-sin { border-left: 4px solid var(--trig-opposite); }
+.trig-live-sin .trig-ratio-bar span { background: var(--trig-opposite); }
+.trig-live-cos { border-left: 4px solid var(--trig-adjacent); }
+.trig-live-cos .trig-ratio-bar span { background: var(--trig-adjacent); }
+.trig-live-tan { border-left: 4px solid var(--trig-hypotenuse); }
+.trig-live-tan .trig-ratio-bar span { background: var(--trig-hypotenuse); }
+
+.trig-ratio-explore-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; align-items: end; }
+.trig-ratio-explore-controls .trig-lab-presets { grid-column: 1 / -1; }
+.trig-explore-two { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 18px; align-items: start; }
+.trig-ratio-explore-readout { gap: 12px; }
+.trig-explore-values { display: flex; flex-direction: column; gap: 0; }
+.trig-explore-value { display: flex; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; align-items: baseline; font-size: 0.82rem; color: var(--text-2); padding: 7px 0; border-bottom: 1px solid var(--border); }
+.trig-explore-value:last-child { border-bottom: none; }
+.trig-explore-value strong { font-size: 0.9rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.trig-curve-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.trig-ratio-curve { display: block; width: 100%; height: auto; border-radius: 12px; }
+.trig-ratio-curve text { font-family: var(--font-text); font-variant-numeric: tabular-nums; }
+
+.trig-special-tabs .trig-special-tab { min-width: 76px; font-weight: 750; font-size: 0.95rem; }
+.trig-special-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-sm); min-width: 0; }
+.trig-special-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+.trig-special-table-wrap { overflow-x: auto; max-width: 100%; }
+.trig-special-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.trig-special-table th,
+.trig-special-table td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.trig-special-table tbody tr:last-child th,
+.trig-special-table tbody tr:last-child td { border-bottom: none; }
+.trig-special-table thead th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 700; }
+.trig-special-table tbody th { font-weight: 700; white-space: nowrap; }
+.trig-special-table td { font-weight: 650; }
+.trig-special-table td .katex { font-size: 1.02em; }
+
+/* ---------- Section 08: Applications ---------- */
+
+.trig-app-list { display: flex; flex-direction: column; gap: 20px; }
+.trig-app-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-sm); min-width: 0; }
+.trig-app-head { display: flex; gap: 14px; align-items: flex-start; }
+.trig-app-head > div { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; }
+.trig-app-num { flex: 0 0 42px; width: 42px; height: 42px; border-radius: 13px; background: var(--accent-soft); color: var(--accent); font-family: var(--font-display); font-weight: 750; font-size: 0.95rem; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.trig-app-head .block-title { margin: 0; }
+.trig-app-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+.trig-app-figure { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.trig-app-canvas { padding: 8px; border-radius: 16px; }
+.trig-app-svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.trig-app-svg text { font-family: var(--font-text); font-variant-numeric: tabular-nums; }
+.trig-app-figure .trig-canvas-hint { padding: 4px 4px 0; }
+.trig-app-copy { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.trig-app-knowns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.trig-app-mini-label { display: block; width: 100%; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 750; }
+.trig-app-chip { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font-size: 0.8rem; color: var(--text-2); line-height: 1.4; }
+.trig-app-chip b { color: var(--text); font-weight: 700; }
+.trig-app-chip.trig-chip-opposite { border-color: var(--trig-opposite); color: var(--trig-opposite); }
+.trig-app-chip.trig-chip-adjacent { border-color: var(--trig-adjacent); color: var(--trig-adjacent); }
+.trig-app-chip.trig-chip-hypotenuse { border-color: var(--trig-hypotenuse); color: var(--trig-hypotenuse); }
+.trig-app-chip.trig-chip-opposite b,
+.trig-app-chip.trig-chip-adjacent b,
+.trig-app-chip.trig-chip-hypotenuse b { color: inherit; }
+.trig-app-chip.trig-chip-unknown { border-style: dashed; color: var(--text-2); }
+.trig-app-chip.trig-chip-unknown b { color: var(--text); }
+.trig-app-ratio { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; overflow-x: auto; min-width: 0; }
+.trig-app-ratio .katex-display { margin: 0.15em 0; }
+.trig-app-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; line-height: 1.62; color: var(--text-2); }
+.trig-app-steps li { padding-left: 2px; }
+.trig-app-steps li::marker { color: var(--accent); font-weight: 700; }
+.trig-app-steps p { margin: 0; }
+.trig-app-steps .katex-display { margin: 0.25em 0; overflow-x: auto; overflow-y: hidden; }
+.trig-app-interpret { font-size: 0.9rem; line-height: 1.65; color: var(--text-2); margin: 0; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 12px; padding: 11px 13px; }
+.trig-app-interpret strong { color: var(--text); }
+
+/* ---------- Section 10: Formula Reference and Unit Circle preview ---------- */
+
+.trig-recap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.trig-recap-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-sm); min-width: 0; }
+.trig-recap-title { font-family: var(--font-display); font-size: 1.12rem; letter-spacing: -0.02em; font-weight: 700; margin: 0; }
+.trig-recap-math { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 8px 12px; overflow-x: auto; }
+.trig-recap-math .katex-display { margin: 0.1em 0; }
+.trig-recap-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 0.9rem; line-height: 1.62; color: var(--text-2); }
+.trig-recap-list li::marker { color: var(--accent); }
+.trig-recap-list strong { color: var(--text); }
+.trig-recap-list .katex { font-size: 1em; }
+
+.trig-reference-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 18px; box-shadow: var(--shadow-sm); min-width: 0; }
+.trig-reference-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.trig-reference-block { background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.trig-reference-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.trig-reference-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.trig-reference-list li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.trig-reference-formula { display: block; font-size: 0.92rem; overflow-x: auto; max-width: 100%; padding-bottom: 2px; }
+.trig-reference-note { display: block; font-size: 0.8rem; line-height: 1.55; color: var(--text-2); }
+.trig-reference-note-block { margin: 0; }
+.trig-reference-conditions { margin-top: 0; }
+.trig-reference-card .reference-title { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+.trig-next-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 22px; align-items: center; background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%); border: 1px solid var(--border); border-radius: 24px; padding: 24px 26px; box-shadow: var(--shadow-sm); }
+.trig-next-copy { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; min-width: 0; }
+.trig-next-title { font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 1.9rem); font-weight: 750; letter-spacing: -0.03em; margin: 0; }
+.trig-next-quote { margin: 0; padding: 2px 0 2px 16px; border-left: 3px solid var(--accent); font-family: var(--font-display); font-size: 1.04rem; line-height: 1.55; font-weight: 600; color: var(--text); }
+.trig-next-formulas { display: flex; flex-wrap: wrap; gap: 8px; }
+.trig-next-formulas .geo-formula-chip { background: var(--surface); }
+.trig-next-action { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; min-width: 0; }
+.trig-next-note { font-size: 0.8rem; line-height: 1.55; color: var(--muted); margin: 0; }
+.trig-next-action .button[disabled] { opacity: 0.72; cursor: not-allowed; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .trig-explorer,
+  .trig-lab-two,
+  .trig-proof,
+  .trig-app-grid,
+  .trig-inverse-explorer,
+  .trig-explore-two { grid-template-columns: minmax(0, 1fr); }
+  .trig-sim-grid .trig-side-stack { grid-template-columns: minmax(0, 1fr); }
+  .trig-next-card { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .trig-worked-grid,
+  .trig-missing-grid,
+  .trig-recap-grid,
+  .trig-reference-grid,
+  .trig-component-grid,
+  .trig-component-grid-2,
+  .trig-soh-grid,
+  .trig-choose-grid,
+  .trig-exponent-warning,
+  .trig-inverse-grid,
+  .trig-def-card,
+  .trig-ref-example { grid-template-columns: minmax(0, 1fr); }
+  .trig-ratio-explore-controls { grid-template-columns: minmax(0, 1fr); }
+  .trig-proof-explain { min-height: 0; }
+}
+
+@media (max-width: 640px) {
+  .trig-section { gap: 20px; }
+  .trig-toggle { min-height: 42px; }
+  .trig-pair { grid-template-columns: minmax(0, 1fr); }
+  .trig-pair-quiz { max-width: 280px; }
+  .trig-pair-readout { grid-template-columns: minmax(0, 1fr); }
+  .trig-input-grid { grid-template-columns: minmax(0, 1fr); }
+  .trig-app-card { padding: 16px; border-radius: 20px; }
+  .trig-reference-card { padding: 16px; border-radius: 20px; }
+  .trig-next-card { padding: 18px; border-radius: 20px; }
+  .trig-def-card,
+  .trig-ref-example,
+  .trig-reference-block,
+  .trig-recap-card,
+  .trig-soh-card,
+  .trig-calc-card,
+  .trig-ratio-card,
+  .trig-special-card,
+  .trig-proof-steps { padding: 16px; }
+  .trig-app-head { gap: 10px; }
+  .trig-app-num { flex-basis: 36px; width: 36px; height: 36px; border-radius: 11px; font-size: 0.85rem; }
+  .trig-side-id-row { grid-template-columns: 84px minmax(0, 1fr); padding: 9px 10px; }
+  .trig-soh-letters { font-size: 1.8rem; }
+  .trig-sum-cell { min-width: 62px; }
+  .trig-next-quote { font-size: 0.98rem; padding-left: 12px; }
+  .trig-board text { letter-spacing: -0.01em; }
+}
+
+@media (max-width: 420px) {
+  .trig-app-card { padding: 14px; }
+  .trig-lab-readout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trig-special-tabs .trig-special-tab { flex: 1 1 0; min-width: 0; }
+  .trig-ratio-tabs .trig-toggle { flex: 1 1 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trig-ratio-bar span,
+  .trig-step-dot { transition: none; }
+}

@@ -18,7 +18,27 @@ export type GeometryFigure =
       ariaLabel?: string;
     }
   | { kind: "triangle-angles"; angles: [number | null, number | null, number | null]; ariaLabel?: string }
-  | { kind: "exterior-angle"; a: number; b: number | null; exterior: number | null; ariaLabel?: string };
+  | { kind: "exterior-angle"; a: number; b: number | null; exterior: number | null; ariaLabel?: string }
+  | {
+      kind: "trig-right";
+      a: number;
+      b: number;
+      reference?: "A" | "B";
+      sideText?: Partial<Record<"a" | "b" | "c", string | null>>;
+      angleText?: Partial<Record<"A" | "B", string | null>>;
+      highlight?: { opposite?: boolean; adjacent?: boolean; hypotenuse?: boolean };
+      showRightLabel?: boolean;
+      ariaLabel?: string;
+    }
+  | {
+      kind: "trig-similar";
+      angle: number;
+      firstHyp: number;
+      secondHyp: number;
+      firstLabels: { opposite: string; hypotenuse: string };
+      secondLabels: { opposite: string; hypotenuse: string };
+      ariaLabel?: string;
+    };
 
 export interface QuizQuestion {
   id: string;

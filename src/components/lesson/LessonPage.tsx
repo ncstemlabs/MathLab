@@ -23,7 +23,17 @@ import { TheoremsSection } from "@/components/lesson/geometry/TheoremsSection";
 import { TransversalsSection } from "@/components/lesson/geometry/TransversalsSection";
 import { TriangleLab } from "@/components/lesson/geometry/TriangleLab";
 import { TrianglesSection } from "@/components/lesson/geometry/TrianglesSection";
-import { EXPONENTS_LESSON, GEOMETRY_LESSON, QUADRATICS_LESSON, getLesson } from "@/lib/lessons";
+import { TrigApplicationsSection } from "@/components/lesson/trigonometry/ApplicationsSection";
+import { MissingAnglesSection } from "@/components/lesson/trigonometry/MissingAnglesSection";
+import { MissingSidesSection } from "@/components/lesson/trigonometry/MissingSidesSection";
+import { PythagoreanSection } from "@/components/lesson/trigonometry/PythagoreanSection";
+import { RatioSection } from "@/components/lesson/trigonometry/RatioSection";
+import { ReferenceSection } from "@/components/lesson/trigonometry/ReferenceSection";
+import { SimilaritySection } from "@/components/lesson/trigonometry/SimilaritySection";
+import { TrigLab } from "@/components/lesson/trigonometry/TrigLab";
+import { TrigQuizSection } from "@/components/lesson/trigonometry/TrigQuizSection";
+import { UnderstandingSection } from "@/components/lesson/trigonometry/UnderstandingSection";
+import { EXPONENTS_LESSON, GEOMETRY_LESSON, QUADRATICS_LESSON, TRIG_LESSON, getLesson } from "@/lib/lessons";
 import {
   countCompletedSections,
   markLessonStarted,
@@ -148,6 +158,7 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
   const isQuadratics = lesson.id === QUADRATICS_LESSON.id;
   const isExponents = lesson.id === EXPONENTS_LESSON.id;
   const isGeometry = lesson.id === GEOMETRY_LESSON.id;
+  const isTrig = lesson.id === TRIG_LESSON.id;
   const activePart = partIndex >= 0 ? lesson.parts[partIndex] : null;
   const showExponentFooter =
     isExponents &&
@@ -157,6 +168,19 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
     isGeometry &&
     activePart !== null &&
     ["angles", "transversals", "triangles", "theorems", "centers", "lab", "applications"].includes(activePart.id);
+  const showTrigFooter =
+    isTrig &&
+    activePart !== null &&
+    [
+      "right-triangles",
+      "pythagorean",
+      "similarity",
+      "ratios",
+      "missing-sides",
+      "missing-angles",
+      "lab",
+      "applications",
+    ].includes(activePart.id);
 
   return (
     <div className="lesson-page" ref={shellRef}>
@@ -488,6 +512,56 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
                     <button
                       type="button"
                       className="button button-primary button-lg"
+                      onClick={() => completeAndGo(activePart.id, nextPart.id)}
+                    >
+                      {progress.sections[activePart.id] ? "Continue to " : "Complete & continue to "}
+                      {nextPart.title}
+                      <ArrowRight />
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+
+            {isTrig && (
+              <>
+                {view === "right-triangles" && <UnderstandingSection />}
+                {view === "pythagorean" && <PythagoreanSection />}
+                {view === "similarity" && <SimilaritySection />}
+                {view === "ratios" && <RatioSection />}
+                {view === "missing-sides" && <MissingSidesSection />}
+                {view === "missing-angles" && <MissingAnglesSection />}
+                {view === "lab" && <TrigLab />}
+                {view === "applications" && <TrigApplicationsSection />}
+                {view === "test" && (
+                  <TrigQuizSection
+                    lessonId={lesson.id}
+                    onGoToPart={(part) => goTo(part)}
+                    onOverview={() => goTo("overview")}
+                    onContinue={() => goTo("reference")}
+                  />
+                )}
+                {view === "reference" && (
+                  <ReferenceSection
+                    parts={lesson.parts}
+                    progress={progress}
+                    onGoToPart={(part) => goTo(part)}
+                    onComplete={() => markSectionComplete(lesson.id, "reference")}
+                  />
+                )}
+
+                {showTrigFooter && activePart && nextPart && (
+                  <div className="lesson-part-footer">
+                    {prevPart ? (
+                      <button type="button" className="button button-ghost" onClick={() => goTo(prevPart.id)}>
+                        <ArrowLeft />
+                        Previous: {prevPart.title}
+                      </button>
+                    ) : (
+                      <span className="footer-hint">Section {activePart.number} of {String(totalParts).padStart(2, "0")}</span>
+                    )}
+                    <button
+                      type="button" className="button button-primary button-lg"
                       onClick={() => completeAndGo(activePart.id, nextPart.id)}
                     >
                       {progress.sections[activePart.id] ? "Continue to " : "Complete & continue to "}
