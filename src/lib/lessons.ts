@@ -496,12 +496,131 @@ export const UNIT_CIRCLE_LESSON: LessonDefinition = {
   ],
 };
 
+export const DESCRIBING_DATA_LESSON: LessonDefinition = {
+  id: "describing-data",
+  slug: "describing-data",
+  number: "07",
+  subjectId: "probability-statistics",
+  subject: "Probability & Statistics",
+  title: "Describing Data",
+  shortTitle: "Describing Data",
+  description:
+    "Learn to summarize, visualize, and interpret data: from types of data and measures of center and spread to outliers, distribution shape, and an interactive Data Explorer.",
+  duration: "55 min",
+  difficulty: "Beginner → Intermediate",
+  level: "Core",
+  methodLabel: "Your eleven-section roadmap",
+  objectives: [
+    "Explain what statistics is and distinguish datasets, observations, variables, populations, and samples",
+    "Classify data as nominal, ordinal, discrete, or continuous",
+    "Calculate and interpret the mean, median, and mode",
+    "Compute range, quartiles, IQR, and the five-number summary",
+    "Distinguish population and sample variance and standard deviation",
+    "Identify potential outliers with the 1.5 × IQR fences",
+    "Recognize symmetric, skewed, uniform, clustered, and gapped distributions",
+    "Derive the mean, median, range, IQR, and standard deviation from first ideas",
+    "Explore datasets with live statistics and four linked visualizations",
+    "Compare datasets and explain why equal means can hide different distributions",
+  ],
+  parts: [
+    {
+      id: "basics",
+      number: "01",
+      title: "What Is Statistics?",
+      label: "Data & populations",
+      summary:
+        "What statistics is, why we collect data, datasets, observations, variables, and the difference between a population and a sample.",
+    },
+    {
+      id: "data-types",
+      number: "02",
+      title: "Types of Data",
+      label: "Categorical & numerical",
+      summary:
+        "Nominal and ordinal categorical data, discrete and continuous numerical data, and an interactive classification exercise.",
+    },
+    {
+      id: "center",
+      number: "03",
+      title: "Center of a Dataset",
+      label: "Mean, median, mode",
+      summary:
+        "Mean, median, and mode with formulas, worked examples, odd and even medians, multiple modes, no mode, and short checks.",
+    },
+    {
+      id: "spread",
+      number: "04",
+      title: "Spread of a Dataset",
+      label: "Range, quartiles, IQR",
+      summary:
+        "Minimum, maximum, range, quartiles with a documented convention, IQR, the five-number summary, and an interactive quartile explorer.",
+    },
+    {
+      id: "variance",
+      number: "05",
+      title: "Variance and Standard Deviation",
+      label: "Spread from the mean",
+      summary:
+        "Deviations from the mean, why deviations are squared, why standard deviation is a square root, and population versus sample formulas with a live deviation table.",
+    },
+    {
+      id: "outliers",
+      number: "06",
+      title: "Outliers",
+      label: "IQR fences",
+      summary:
+        "What outliers are, why they matter, the 1.5 × IQR lower and upper fences, a worked example, and why a potential outlier is not automatically an error.",
+    },
+    {
+      id: "shape",
+      number: "07",
+      title: "Distribution Shape",
+      label: "Skew, symmetry, gaps",
+      summary:
+        "Symmetric, right-skewed, left-skewed, uniform, and clustered distributions with dot plots, plus the typical mean–median pattern and its caveats.",
+    },
+    {
+      id: "derive",
+      number: "08",
+      title: "Derive",
+      label: "Where formulas come from",
+      summary:
+        "Four interactive derivations: mean as equal share, median by position, range and IQR from ordered positions, and standard deviation from individual deviations.",
+    },
+    {
+      id: "experiment",
+      number: "09",
+      title: "The Data Explorer",
+      label: "Centerpiece · 3 labs",
+      summary:
+        "Edit live data, read 15 statistics, switch between dot plot, histogram, box plot, and stem-and-leaf, test extreme values, and compare two datasets.",
+    },
+    {
+      id: "test",
+      number: "10",
+      title: "Knowledge Check",
+      label: "16 questions",
+      summary:
+        "Sixteen varied questions with visual data reading, numerical calculations, interpretation, conceptual reasoning, immediate feedback, and explanations.",
+    },
+    {
+      id: "reference",
+      number: "11",
+      title: "Formula Reference",
+      label: "Recap & formulas",
+      summary:
+        "A complete formula sheet with variable explanations, documented conventions, lesson navigation, and your completion button.",
+    },
+  ],
+};
+
 export const LESSONS: LessonDefinition[] = [
   QUADRATICS_LESSON,
   EXPONENTS_LESSON,
   GEOMETRY_LESSON,
   TRIG_LESSON,
   UNIT_CIRCLE_LESSON,
+  DESCRIBING_DATA_LESSON,
 ];
 
 export function getLesson(id: string): LessonDefinition | undefined {
@@ -601,9 +720,14 @@ export const SUBJECTS: Subject[] = [
     blurb: "Uncertainty, data, and reasoning with evidence.",
     mark: "σ",
     lessons: [
+      {
+        title: "Describing Data",
+        status: "available",
+        lessonId: "describing-data",
+        note: "Full lesson · 55 min",
+      },
       { title: "Counting & Probability", status: "upcoming" },
       { title: "Distributions", status: "upcoming" },
-      { title: "Describing Data", status: "upcoming" },
     ],
   },
   {
@@ -630,6 +754,6 @@ export const SUBJECT_LESSON_MAP: Record<SubjectId, string[]> = {
   geometry: ["angles-triangles"],
   trigonometry: ["right-triangles", "unit-circle"],
   calculus: [],
-  "probability-statistics": [],
+  "probability-statistics": ["describing-data"],
   "linear-algebra": [],
 };

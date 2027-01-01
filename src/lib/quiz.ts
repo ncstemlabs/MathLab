@@ -48,6 +48,8 @@ export type GeometryFigure =
       ariaLabel?: string;
     };
 
+import type { DataFigure } from "./stats";
+
 export interface QuizQuestion {
   id: string;
   type: "mc" | "numeric" | "expression";
@@ -55,6 +57,7 @@ export interface QuizQuestion {
   prompt: string;
   graph?: QuizGraph;
   figure?: GeometryFigure;
+  dataFigure?: DataFigure;
   choices?: QuizChoice[];
   answer?: number;
   tolerance?: number;

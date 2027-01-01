@@ -43,7 +43,19 @@ import { UnitCircleBasicsSection } from "@/components/lesson/unitcircle/UnitCirc
 import { UnitCircleLab } from "@/components/lesson/unitcircle/UnitCircleLab";
 import { UnitCircleQuizSection } from "@/components/lesson/unitcircle/UnitCircleQuizSection";
 import { UnitCircleReferenceSection } from "@/components/lesson/unitcircle/UnitCircleReferenceSection";
+import { BasicsSection } from "@/components/lesson/stats/BasicsSection";
+import { CenterSection } from "@/components/lesson/stats/CenterSection";
+import { DataTypesSection } from "@/components/lesson/stats/DataTypesSection";
+import { DeriveSection as DescribingDataDeriveSection } from "@/components/lesson/stats/DeriveSection";
+import { DescribingDataQuizSection } from "@/components/lesson/stats/DescribingDataQuizSection";
+import { DescribingDataReferenceSection } from "@/components/lesson/stats/DescribingDataReferenceSection";
+import { ExperimentSection as DescribingDataExperimentSection } from "@/components/lesson/stats/ExperimentSection";
+import { OutliersSection } from "@/components/lesson/stats/OutliersSection";
+import { ShapeSection } from "@/components/lesson/stats/ShapeSection";
+import { SpreadSection } from "@/components/lesson/stats/SpreadSection";
+import { VarianceSection } from "@/components/lesson/stats/VarianceSection";
 import {
+  DESCRIBING_DATA_LESSON,
   EXPONENTS_LESSON,
   GEOMETRY_LESSON,
   QUADRATICS_LESSON,
@@ -177,6 +189,7 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
   const isGeometry = lesson.id === GEOMETRY_LESSON.id;
   const isTrig = lesson.id === TRIG_LESSON.id;
   const isUnitCircle = lesson.id === UNIT_CIRCLE_LESSON.id;
+  const isDescribingData = lesson.id === DESCRIBING_DATA_LESSON.id;
   const activePart = partIndex >= 0 ? lesson.parts[partIndex] : null;
   const showExponentFooter =
     isExponents &&
@@ -211,6 +224,20 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
       "special-angles",
       "reference-coterminal",
       "lab",
+    ].includes(activePart.id);
+  const showDescribingDataFooter =
+    isDescribingData &&
+    activePart !== null &&
+    [
+      "basics",
+      "data-types",
+      "center",
+      "spread",
+      "variance",
+      "outliers",
+      "shape",
+      "derive",
+      "experiment",
     ].includes(activePart.id);
 
   return (
@@ -645,6 +672,57 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
                     <button
                       type="button"
                       className="button button-primary button-lg"
+                      onClick={() => completeAndGo(activePart.id, nextPart.id)}
+                    >
+                      {progress.sections[activePart.id] ? "Continue to " : "Complete & continue to "}
+                      {nextPart.title}
+                      <ArrowRight />
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+
+            {isDescribingData && (
+              <>
+                {view === "basics" && <BasicsSection />}
+                {view === "data-types" && <DataTypesSection />}
+                {view === "center" && <CenterSection />}
+                {view === "spread" && <SpreadSection />}
+                {view === "variance" && <VarianceSection />}
+                {view === "outliers" && <OutliersSection />}
+                {view === "shape" && <ShapeSection />}
+                {view === "derive" && <DescribingDataDeriveSection />}
+                {view === "experiment" && <DescribingDataExperimentSection />}
+                {view === "test" && (
+                  <DescribingDataQuizSection
+                    lessonId={lesson.id}
+                    onGoToPart={(part) => goTo(part)}
+                    onOverview={() => goTo("overview")}
+                    onContinue={() => goTo("reference")}
+                  />
+                )}
+                {view === "reference" && (
+                  <DescribingDataReferenceSection
+                    parts={lesson.parts}
+                    progress={progress}
+                    onGoToPart={(part) => goTo(part)}
+                    onComplete={() => markSectionComplete(lesson.id, "reference")}
+                  />
+                )}
+
+                {showDescribingDataFooter && activePart && nextPart && (
+                  <div className="lesson-part-footer">
+                    {prevPart ? (
+                      <button type="button" className="button button-ghost" onClick={() => goTo(prevPart.id)}>
+                        <ArrowLeft />
+                        Previous: {prevPart.title}
+                      </button>
+                    ) : (
+                      <span className="footer-hint">Section {activePart.number} of {String(totalParts).padStart(2, "0")}</span>
+                    )}
+                    <button
+                      type="button" className="button button-primary button-lg"
                       onClick={() => completeAndGo(activePart.id, nextPart.id)}
                     >
                       {progress.sections[activePart.id] ? "Continue to " : "Complete & continue to "}

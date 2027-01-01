@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { DataFigureView } from "@/components/graph/DataCharts";
 import { GeometryFigureView } from "@/components/graph/GeometryQuizFigure";
 import { LogPreviewPlot } from "@/components/graph/LogPreviewPlot";
 import { ParabolaPlot } from "@/components/graph/ParabolaPlot";
@@ -324,6 +325,12 @@ export function QuizEngine({
             {question.figure && (
               <div className="quiz-graph dark-canvas quiz-figure">
                 <GeometryFigureView figure={question.figure} />
+              </div>
+            )}
+
+            {question.dataFigure && (
+              <div className="quiz-graph dark-canvas quiz-figure sd-quiz-figure">
+                <DataFigureView figure={question.dataFigure} />
               </div>
             )}
 

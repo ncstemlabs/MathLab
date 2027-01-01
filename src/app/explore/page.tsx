@@ -74,6 +74,8 @@ export default function ExplorePage() {
             right-triangle explorer and a special-angle lab. The Unit Circle continues the
             trigonometry sequence with ten interactive sections, a draggable unit-circle
             laboratory, radians, exact special-angle values, and reference and coterminal angles.
+            Describing Data opens Probability &amp; Statistics with eleven sections, interactive
+            derivations, four data visualizations, the Data Explorer, and dataset comparison.
           </p>
         </div>
         <FeaturedLessonCard compact />
@@ -99,6 +101,12 @@ export default function ExplorePage() {
           </Link>
           <Link href="/lessons/unit-circle" className="text-link">
             Open The Unit Circle
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+          <Link href="/lessons/describing-data" className="text-link">
+            Open Describing Data
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

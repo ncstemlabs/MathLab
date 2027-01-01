@@ -135,6 +135,9 @@ export function ProgressView() {
               <Link href="/lessons/unit-circle" className="button button-ghost">
                 Start The Unit Circle
               </Link>
+              <Link href="/lessons/describing-data" className="button button-ghost">
+                Start Describing Data
+              </Link>
             </div>
           </div>
         )}
