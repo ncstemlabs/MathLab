@@ -10,6 +10,7 @@ import {
 } from "@/lib/geometry";
 import type { GeometryFigure } from "@/lib/quiz";
 import { TrigFigureView } from "@/components/graph/TrigQuizFigure";
+import { UnitCircleFigure } from "@/components/graph/UnitCircleFigure";
 
 const W = 440;
 const H = 280;
@@ -357,6 +358,18 @@ export function GeometryFigureView({ figure }: { figure: GeometryFigure }) {
   if (figure.kind === "triangle-angles") return <TriangleAnglesFigure {...figure} />;
   if (figure.kind === "trig-right" || figure.kind === "trig-similar") {
     return <TrigFigureView figure={figure} />;
+  }
+  if (figure.kind === "unit-circle") {
+    return (
+      <UnitCircleFigure
+        angleDeg={figure.angle}
+        showTriangle={figure.showTriangle}
+        arcLabel={figure.arcLabel === undefined ? "" : figure.arcLabel}
+        showQuadrants={figure.showQuadrants}
+        ariaLabel={figure.ariaLabel ?? `A unit circle with point P at ${figure.angle} degrees.`}
+        className="uc-quiz-svg"
+      />
+    );
   }
   return <ExteriorAngleFigure {...figure} />;
 }

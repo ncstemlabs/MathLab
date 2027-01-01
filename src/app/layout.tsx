@@ -5,6 +5,7 @@ import "./globals.css";
 import "./lesson02.css";
 import "./lesson03.css";
 import "./lesson04.css";
+import "./lesson05.css";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 

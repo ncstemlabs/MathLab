@@ -69,9 +69,11 @@ export default function ExplorePage() {
             Quadratics &amp; Parabolas uses all four stages. Exponents &amp; Logarithms extends the
             method into eight sections, including an interactive logarithm lab. Angles &amp;
             Triangles brings the same approach to geometry in nine sections, with animated proofs,
-            draggable diagrams, and a full Triangle Lab. Right Triangles &amp; Trigonometric Ratios
+            draggable diagrams, and a full Triangle Lab.             Right Triangles &amp; Trigonometric Ratios
             adds ten sections that build trigonometry from similar triangles, with a draggable
-            right-triangle explorer and a special-angle lab.
+            right-triangle explorer and a special-angle lab. The Unit Circle continues the
+            trigonometry sequence with ten interactive sections, a draggable unit-circle
+            laboratory, radians, exact special-angle values, and reference and coterminal angles.
           </p>
         </div>
         <FeaturedLessonCard compact />
@@ -91,6 +93,12 @@ export default function ExplorePage() {
           </Link>
           <Link href="/lessons/right-triangles" className="text-link">
             Open Right Triangles &amp; Trigonometric Ratios
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+          <Link href="/lessons/unit-circle" className="text-link">
+            Open The Unit Circle
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

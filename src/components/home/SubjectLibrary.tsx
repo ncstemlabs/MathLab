@@ -7,8 +7,9 @@ export function SubjectLibrary({ showIntro = false }: { showIntro?: boolean }) {
       {showIntro && (
         <p className="subject-library-note">
           Algebra, Geometry, and Trigonometry are open now: two Algebra lessons, Angles &amp;
-          Triangles, and Right Triangles &amp; Trigonometric Ratios. The other subjects show planned
-          lessons that are still in development. They are not available to open yet.
+          Triangles, Right Triangles &amp; Trigonometric Ratios, and The Unit Circle. The other
+          subjects show planned lessons that are still in development. They are not available to
+          open yet.
         </p>
       )}
       <div className="subject-grid">

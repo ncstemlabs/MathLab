@@ -386,11 +386,122 @@ export const TRIG_LESSON: LessonDefinition = {
   ],
 };
 
+export const UNIT_CIRCLE_LESSON: LessonDefinition = {
+  id: "unit-circle",
+  slug: "unit-circle",
+  number: "05",
+  subjectId: "trigonometry",
+  subject: "Trigonometry",
+  title: "The Unit Circle",
+  shortTitle: "Unit Circle",
+  description:
+    "Discover how angles, coordinates, sine, and cosine connect through one simple circle.",
+  duration: "50 min",
+  difficulty: "Beginner → Intermediate",
+  level: "Core",
+  methodLabel: "Your ten-section roadmap",
+  objectives: [
+    "Explain what the unit circle is.",
+    "Understand why its radius equals 1.",
+    "Understand the relationship between coordinates and trigonometric functions.",
+    "Convert between degrees and radians.",
+    "Identify all four quadrants.",
+    "Understand positive and negative angles.",
+    "Calculate exact values for common angles.",
+    "Identify reference angles.",
+    "Understand coterminal angles.",
+    "Evaluate sine and cosine for angles beyond 90°.",
+  ],
+  parts: [
+    {
+      id: "foundations",
+      number: "01",
+      title: "The Foundations",
+      label: "Coordinates & circles",
+      summary:
+        "The coordinate plane, ordered pairs, distance from the origin, radius, circumference, and a draggable coordinate-plane demonstration.",
+    },
+    {
+      id: "unit-circle",
+      number: "02",
+      title: "What Is the Unit Circle?",
+      label: "Definition & equation",
+      summary:
+        "The definition, why it is called the unit circle, x² + y² = 1 from the Pythagorean theorem, and a rotating radius that forms right triangles.",
+    },
+    {
+      id: "degrees-radians",
+      number: "03",
+      title: "Degrees and Radians",
+      label: "Units & conversion",
+      summary:
+        "Degrees, radians through arc length, θ = s/r, why a full turn is 2π, and an interactive degree–radian converter with exact answers.",
+    },
+    {
+      id: "coordinates-trig",
+      number: "04",
+      title: "Coordinates and Trigonometry",
+      label: "Cosine, sine, tangent",
+      summary:
+        "Why cos θ = x and sin θ = y on the unit circle, how this extends Lesson 04, tangent as y/x, and when tangent is undefined.",
+    },
+    {
+      id: "quadrants",
+      number: "05",
+      title: "The Four Quadrants",
+      label: "Signs & explorer",
+      summary:
+        "Coordinate and trigonometric signs in all four quadrants, the optional ASTC aid, and a live quadrant explorer with reference angles.",
+    },
+    {
+      id: "special-angles",
+      number: "06",
+      title: "Special Angles and Exact Values",
+      label: "Derivation & table",
+      summary:
+        "Derive 30°, 60°, and 45° from two triangles, then use symmetry and an interactive exact-value table for all special angles from 0° to 360°.",
+    },
+    {
+      id: "reference-coterminal",
+      number: "07",
+      title: "Reference and Coterminal Angles",
+      label: "Angles in motion",
+      summary:
+        "Reference angles in every quadrant with worked examples, coterminal angles with θ + 360°k and θ + 2πk, and animated negative and multi-turn rotations.",
+    },
+    {
+      id: "lab",
+      number: "08",
+      title: "Interactive Unit Circle Lab",
+      label: "Centerpiece · 6 parts",
+      summary:
+        "Drag the terminal point, adjust the angle, read live coordinates and trigonometric values, explore quadrants and exact values, use degree and radian presets, and try guided challenges.",
+    },
+    {
+      id: "test",
+      number: "09",
+      title: "Knowledge Check",
+      label: "15 questions",
+      summary:
+        "Fifteen multiple-choice, numerical, exact-value, and diagram-based questions with immediate feedback and detailed explanations.",
+    },
+    {
+      id: "reference",
+      number: "10",
+      title: "Formula Reference",
+      label: "Recap & formulas",
+      summary:
+        "A polished formula sheet, quadrant sign summary, and a preview of Graphs of Sine & Cosine with your completion button.",
+    },
+  ],
+};
+
 export const LESSONS: LessonDefinition[] = [
   QUADRATICS_LESSON,
   EXPONENTS_LESSON,
   GEOMETRY_LESSON,
   TRIG_LESSON,
+  UNIT_CIRCLE_LESSON,
 ];
 
 export function getLesson(id: string): LessonDefinition | undefined {
@@ -464,7 +575,12 @@ export const SUBJECTS: Subject[] = [
         lessonId: "right-triangles",
         note: "Full lesson · 50 min",
       },
-      { title: "The Unit Circle", status: "upcoming" },
+      {
+        title: "The Unit Circle",
+        status: "available",
+        lessonId: "unit-circle",
+        note: "Full lesson · 50 min",
+      },
       { title: "Graphs of Sine & Cosine", status: "upcoming" },
     ],
   },
@@ -512,7 +628,7 @@ export type SubjectId = (typeof SUBJECT_IDS)[number];
 export const SUBJECT_LESSON_MAP: Record<SubjectId, string[]> = {
   algebra: ["quadratics", "exponents-logarithms"],
   geometry: ["angles-triangles"],
-  trigonometry: ["right-triangles"],
+  trigonometry: ["right-triangles", "unit-circle"],
   calculus: [],
   "probability-statistics": [],
   "linear-algebra": [],

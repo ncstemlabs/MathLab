@@ -38,6 +38,14 @@ export type GeometryFigure =
       firstLabels: { opposite: string; hypotenuse: string };
       secondLabels: { opposite: string; hypotenuse: string };
       ariaLabel?: string;
+    }
+  | {
+      kind: "unit-circle";
+      angle: number;
+      showTriangle?: boolean;
+      arcLabel?: string | null;
+      showQuadrants?: boolean;
+      ariaLabel?: string;
     };
 
 export interface QuizQuestion {

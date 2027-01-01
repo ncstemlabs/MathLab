@@ -33,7 +33,24 @@ import { SimilaritySection } from "@/components/lesson/trigonometry/SimilaritySe
 import { TrigLab } from "@/components/lesson/trigonometry/TrigLab";
 import { TrigQuizSection } from "@/components/lesson/trigonometry/TrigQuizSection";
 import { UnderstandingSection } from "@/components/lesson/trigonometry/UnderstandingSection";
-import { EXPONENTS_LESSON, GEOMETRY_LESSON, QUADRATICS_LESSON, TRIG_LESSON, getLesson } from "@/lib/lessons";
+import { CoordinatesTrigSection } from "@/components/lesson/unitcircle/CoordinatesTrigSection";
+import { DegreesRadiansSection } from "@/components/lesson/unitcircle/DegreesRadiansSection";
+import { FoundationsSection } from "@/components/lesson/unitcircle/FoundationsSection";
+import { QuadrantsSection } from "@/components/lesson/unitcircle/QuadrantsSection";
+import { ReferenceCoterminalSection } from "@/components/lesson/unitcircle/ReferenceCoterminalSection";
+import { SpecialAnglesSection } from "@/components/lesson/unitcircle/SpecialAnglesSection";
+import { UnitCircleBasicsSection } from "@/components/lesson/unitcircle/UnitCircleBasicsSection";
+import { UnitCircleLab } from "@/components/lesson/unitcircle/UnitCircleLab";
+import { UnitCircleQuizSection } from "@/components/lesson/unitcircle/UnitCircleQuizSection";
+import { UnitCircleReferenceSection } from "@/components/lesson/unitcircle/UnitCircleReferenceSection";
+import {
+  EXPONENTS_LESSON,
+  GEOMETRY_LESSON,
+  QUADRATICS_LESSON,
+  TRIG_LESSON,
+  UNIT_CIRCLE_LESSON,
+  getLesson,
+} from "@/lib/lessons";
 import {
   countCompletedSections,
   markLessonStarted,
@@ -159,6 +176,7 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
   const isExponents = lesson.id === EXPONENTS_LESSON.id;
   const isGeometry = lesson.id === GEOMETRY_LESSON.id;
   const isTrig = lesson.id === TRIG_LESSON.id;
+  const isUnitCircle = lesson.id === UNIT_CIRCLE_LESSON.id;
   const activePart = partIndex >= 0 ? lesson.parts[partIndex] : null;
   const showExponentFooter =
     isExponents &&
@@ -180,6 +198,19 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
       "missing-angles",
       "lab",
       "applications",
+    ].includes(activePart.id);
+  const showUnitCircleFooter =
+    isUnitCircle &&
+    activePart !== null &&
+    [
+      "foundations",
+      "unit-circle",
+      "degrees-radians",
+      "coordinates-trig",
+      "quadrants",
+      "special-angles",
+      "reference-coterminal",
+      "lab",
     ].includes(activePart.id);
 
   return (
@@ -561,7 +592,59 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
                       <span className="footer-hint">Section {activePart.number} of {String(totalParts).padStart(2, "0")}</span>
                     )}
                     <button
-                      type="button" className="button button-primary button-lg"
+                      type="button"
+                      className="button button-primary button-lg"
+                      onClick={() => completeAndGo(activePart.id, nextPart.id)}
+                    >
+                      {progress.sections[activePart.id] ? "Continue to " : "Complete & continue to "}
+                      {nextPart.title}
+                      <ArrowRight />
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+
+            {isUnitCircle && (
+              <>
+                {view === "foundations" && <FoundationsSection />}
+                {view === "unit-circle" && <UnitCircleBasicsSection />}
+                {view === "degrees-radians" && <DegreesRadiansSection />}
+                {view === "coordinates-trig" && <CoordinatesTrigSection />}
+                {view === "quadrants" && <QuadrantsSection />}
+                {view === "special-angles" && <SpecialAnglesSection />}
+                {view === "reference-coterminal" && <ReferenceCoterminalSection />}
+                {view === "lab" && <UnitCircleLab />}
+                {view === "test" && (
+                  <UnitCircleQuizSection
+                    lessonId={lesson.id}
+                    onGoToPart={(part) => goTo(part)}
+                    onOverview={() => goTo("overview")}
+                    onContinue={() => goTo("reference")}
+                  />
+                )}
+                {view === "reference" && (
+                  <UnitCircleReferenceSection
+                    parts={lesson.parts}
+                    progress={progress}
+                    onGoToPart={(part) => goTo(part)}
+                    onComplete={() => markSectionComplete(lesson.id, "reference")}
+                  />
+                )}
+
+                {showUnitCircleFooter && activePart && nextPart && (
+                  <div className="lesson-part-footer">
+                    {prevPart ? (
+                      <button type="button" className="button button-ghost" onClick={() => goTo(prevPart.id)}>
+                        <ArrowLeft />
+                        Previous: {prevPart.title}
+                      </button>
+                    ) : (
+                      <span className="footer-hint">Section {activePart.number} of {String(totalParts).padStart(2, "0")}</span>
+                    )}
+                    <button
+                      type="button"
+                      className="button button-primary button-lg"
                       onClick={() => completeAndGo(activePart.id, nextPart.id)}
                     >
                       {progress.sections[activePart.id] ? "Continue to " : "Complete & continue to "}

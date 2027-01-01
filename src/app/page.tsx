@@ -75,9 +75,10 @@ export default function HomePage() {
             <p className="eyebrow">Featured lesson</p>
             <h2 id="featured-heading" className="section-title">Begin with Quadratics &amp; Parabolas</h2>
             <p className="section-lead">
-              Four complete lessons are open now. Begin with quadratics in four connected stages:
+              Five complete lessons are open now. Begin with quadratics in four connected stages:
               understand the ideas, derive the formula, experiment in the lab, and test your
-              knowledge, then continue to exponents, geometry, and right-triangle trigonometry.
+              knowledge, then continue to exponents, geometry, right-triangle trigonometry, and
+              the unit circle.
             </p>
           </div>
           <FeaturedLessonCard />
@@ -136,6 +137,25 @@ export default function HomePage() {
               </svg>
             </Link>
           </div>
+          <div className="next-lesson-strip">
+            <div className="next-lesson-copy">
+              <span className="pill pill-accent">Lesson 05 · Trigonometry</span>
+              <div>
+                <h3 className="next-lesson-title">The Unit Circle</h3>
+                <p className="next-lesson-text">
+                  Discover how angles, coordinates, sine, and cosine connect through one radius-1
+                  circle. Explore radians, exact special angles, reference and coterminal angles,
+                  and a draggable unit-circle lab.
+                </p>
+              </div>
+            </div>
+            <Link href="/lessons/unit-circle" className="button button-ghost">
+              Open Lesson 05
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -146,8 +166,9 @@ export default function HomePage() {
             <h2 id="subjects-heading" className="section-title">A clear path through mathematics</h2>
             <p className="section-lead">
               MathLab grows one subject at a time. Algebra now has two complete lessons, Geometry
-              opens with Angles &amp; Triangles, and Trigonometry begins with Right Triangles &amp;
-              Trigonometric Ratios; the other subjects show what is planned next.
+              opens with Angles &amp; Triangles, and Trigonometry continues with Right Triangles
+              &amp; Trigonometric Ratios and The Unit Circle; the other subjects show what is planned
+              next.
             </p>
           </div>
           <SubjectLibrary />

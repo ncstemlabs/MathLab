@@ -116,8 +116,9 @@ export function ParabolaPlot({
     height ??
     (isMini ? (compact ? 190 : 220) : compact ? 300 : width < 760 ? 380 : 470);
   const pad = isMini ? 8 : 10;
-  const plotW = width - pad * 2;
-  const plotH = svgHeight - pad * 2;
+  // Clamp so a transient zero-width measurement (for example during a full-page capture) never produces a negative SVG width.
+  const plotW = Math.max(0, width - pad * 2);
+  const plotH = Math.max(0, svgHeight - pad * 2);
 
   const layout = useMemo(() => {
     const { xMin, xMax, yMin, yMax } = win;

@@ -132,6 +132,9 @@ export function ProgressView() {
               <Link href="/lessons/right-triangles" className="button button-ghost">
                 Start Right Triangles &amp; Trig
               </Link>
+              <Link href="/lessons/unit-circle" className="button button-ghost">
+                Start The Unit Circle
+              </Link>
             </div>
           </div>
         )}
