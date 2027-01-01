@@ -9,7 +9,6 @@ import {
   resetAllProgress,
   useProgress,
   type LessonProgress,
-  type SectionId,
 } from "@/lib/progress";
 
 function CheckIcon() {
@@ -20,10 +19,13 @@ function CheckIcon() {
   );
 }
 
-function nextHref(slug: string, progress: LessonProgress, parts: { id: SectionId }[]): string {
-  if (!progress.started) return `/lessons/${slug}`;
-  const next = parts.find((part) => !progress.sections[part.id]);
-  return next ? `/lessons/${slug}#${next.id}` : `/lessons/${slug}`;
+function nextHref(
+  lesson: { slug: string; parts: { id: string }[] },
+  progress: LessonProgress | null,
+): string {
+  if (!progress || !progress.started) return `/lessons/${lesson.slug}`;
+  const next = lesson.parts.find((part) => !progress.sections[part.id]);
+  return next ? `/lessons/${lesson.slug}#${next.id}` : `/lessons/${lesson.slug}`;
 }
 
 export function ProgressView() {
@@ -57,8 +59,11 @@ export function ProgressView() {
   }));
   const startedCount = entries.filter((entry) => entry.progress?.started).length;
   const completedCount = entries.filter((entry) => entry.progress?.completed).length;
-  const totalParts = LESSONS.length * 4;
-  const doneParts = entries.reduce((sum, entry) => sum + countCompletedSections(entry.progress ?? undefined), 0);
+  const totalParts = LESSONS.reduce((sum, lesson) => sum + lesson.parts.length, 0);
+  const doneParts = entries.reduce(
+    (sum, entry) => sum + countCompletedSections(entry.lesson.id, entry.progress ?? undefined),
+    0,
+  );
   let bestQuiz: { best: number; total: number } | null = null;
   for (const entry of entries) {
     const quiz = entry.progress?.quiz;
@@ -69,7 +74,7 @@ export function ProgressView() {
   }
   const hasAnyProgress = entries.some((entry) => {
     const p = entry.progress;
-    return Boolean(p && (p.started || p.quiz || countCompletedSections(p) > 0));
+    return Boolean(p && (p.started || p.quiz || countCompletedSections(entry.lesson.id, p) > 0));
   });
 
   return (
@@ -112,19 +117,23 @@ export function ProgressView() {
             <span className="empty-mark" aria-hidden="true">∿</span>
             <h2 className="empty-title">No progress yet</h2>
             <p className="empty-text">
-              Start the Quadratics &amp; Parabolas lesson. As you finish each part, your progress and
-              quiz scores will appear here.
+              Start a lesson. As you finish each part, your progress and quiz scores will appear here.
             </p>
-            <Link href="/lessons/quadratics" className="button button-primary">
-              Start with Quadratics &amp; Parabolas
-            </Link>
+            <div className="empty-actions">
+              <Link href="/lessons/quadratics" className="button button-primary">
+                Start Quadratics &amp; Parabolas
+              </Link>
+              <Link href="/lessons/exponents-logarithms" className="button button-ghost">
+                Start Exponents &amp; Logarithms
+              </Link>
+            </div>
           </div>
         )}
 
         <div className="progress-lessons">
           {entries.map(({ lesson, progress }) => {
-            const done = countCompletedSections(progress ?? undefined);
-            const percent = percentComplete(progress ?? undefined);
+            const done = countCompletedSections(lesson.id, progress ?? undefined);
+            const percent = percentComplete(lesson.id, progress ?? undefined);
             return (
               <article key={lesson.id} className="progress-card">
                 <div className="progress-card-head">
@@ -143,7 +152,7 @@ export function ProgressView() {
                 <div className="progress-block">
                   <div className="progress-label-row">
                     <span className="progress-caption">Lesson progress</span>
-                    <span className="progress-value">{done} of 4 parts · {percent}%</span>
+                    <span className="progress-value">{done} of {lesson.parts.length} parts · {percent}%</span>
                   </div>
                   <div
                     className="progress-track"
@@ -187,7 +196,7 @@ export function ProgressView() {
                 </div>
 
                 <div className="progress-card-actions">
-                  <Link href={nextHref(lesson.slug, progress ?? { started: false, sections: { understand: false, derive: false, experiment: false, test: false }, quiz: null, completed: false, updatedAt: null }, lesson.parts)} className="button button-primary">
+                  <Link href={nextHref(lesson, progress)} className="button button-primary">
                     {progress?.completed ? "Review lesson" : progress?.started ? "Continue learning" : "Start lesson"}
                     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
                       <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />

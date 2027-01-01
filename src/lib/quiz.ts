@@ -5,15 +5,22 @@ export interface QuizChoice {
   feedback: string;
 }
 
+export type QuizGraph =
+  | { kind: "parabola"; a: number; b: number; c: number; ariaLabel?: string }
+  | { kind: "log"; base: number; ariaLabel?: string };
+
 export interface QuizQuestion {
   id: string;
-  type: "mc" | "numeric";
+  type: "mc" | "numeric" | "expression";
   category: string;
   prompt: string;
-  graph?: { a: number; b: number; c: number };
+  graph?: QuizGraph;
   choices?: QuizChoice[];
   answer?: number;
   tolerance?: number;
+  accepted?: string[];
+  answerText?: string;
+  inputHelp?: string;
   placeholder?: string;
   explanation: string;
 }
@@ -119,7 +126,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     type: "mc",
     category: "Interpreting graphs",
     prompt: "The graph of $f(x) = -x^2 - 2x + 3$ is shown. Based on the graph, which statement is true?",
-    graph: { a: -1, b: -2, c: 3 },
+    graph: { kind: "parabola", a: -1, b: -2, c: 3 },
     choices: [
       { id: "a", text: "The equation $-x^2 - 2x + 3 = 0$ has two real solutions: $x = -3$ and $x = 1$.", correct: true, feedback: "Correct. These are the two x-intercepts of the parabola." },
       { id: "b", text: "The equation has one repeated real solution at $x = -1$.", feedback: "$x = -1$ is the x-coordinate of the vertex, not a root: $f(-1) = 4 \\ne 0$. The graph crosses the x-axis at two different points." },
@@ -168,4 +175,26 @@ export function parseNumericAnswer(input: string): number | null {
 
 export function isNumericallyCorrect(input: number, answer: number, tolerance = 1e-6): boolean {
   return Math.abs(input - answer) <= Math.max(tolerance, Math.abs(answer) * 1e-9);
+}
+
+/**
+ * Normalises a typed mathematical expression so that spacing, underscores, and
+ * optional parentheses do not change whether the answer is accepted.
+ * Example: "log_4(64) = 3" and "log4 64 = 3" both become "log464=3".
+ */
+export function normalizeExpressionAnswer(input: string): string {
+  return input
+    .trim()
+    .toLowerCase()
+    .replace(/[−–—]/g, "-")
+    .replace(/\s+/g, "")
+    .replace(/_/g, "")
+    .replace(/[()]/g, "")
+    .replace(/[.;]+$/g, "");
+}
+
+export function isExpressionCorrect(input: string, accepted: string[] = []): boolean {
+  const normalized = normalizeExpressionAnswer(input);
+  if (!normalized) return false;
+  return accepted.some((answer) => normalizeExpressionAnswer(answer) === normalized);
 }

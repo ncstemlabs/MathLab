@@ -9,21 +9,20 @@ import {
   percentComplete,
   useLessonProgress,
   type LessonProgress,
-  type SectionId,
 } from "@/lib/progress";
 
 const LESSON = QUADRATICS_LESSON;
 
 function nextPartHref(progress: LessonProgress): string {
   if (!progress.started) return `/lessons/${LESSON.slug}`;
-  const next = LESSON.parts.find((part) => !progress.sections[part.id as SectionId]);
+  const next = LESSON.parts.find((part) => !progress.sections[part.id]);
   return next ? `/lessons/${LESSON.slug}#${next.id}` : `/lessons/${LESSON.slug}`;
 }
 
 export function FeaturedLessonCard({ compact = false }: { compact?: boolean }) {
   const progress = useLessonProgress(LESSON.id);
-  const done = countCompletedSections(progress);
-  const percent = percentComplete(progress);
+  const done = countCompletedSections(LESSON.id, progress);
+  const percent = percentComplete(LESSON.id, progress);
   const ctaLabel = progress.completed
     ? "Review lesson"
     : progress.started
@@ -40,7 +39,7 @@ export function FeaturedLessonCard({ compact = false }: { compact?: boolean }) {
       <div className="featured-content">
         <div className="featured-eyebrow">
           <span className="pill pill-accent">Featured lesson</span>
-          <span className="featured-index">{LESSON.subject} · Lesson 01</span>
+          <span className="featured-index">{LESSON.subject} · Lesson {LESSON.number}</span>
         </div>
         <h3 className="featured-title">{LESSON.title}</h3>
         <p className="featured-description">{LESSON.description}</p>

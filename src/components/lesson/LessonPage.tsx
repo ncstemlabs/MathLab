@@ -6,22 +6,25 @@ import { DeriveSection } from "@/components/lesson/DeriveSection";
 import { ExperimentSection } from "@/components/lesson/ExperimentSection";
 import { QuizSection } from "@/components/lesson/QuizSection";
 import { UnderstandSection } from "@/components/lesson/UnderstandSection";
-import { getLesson } from "@/lib/lessons";
+import { DiscoverySection } from "@/components/lesson/exponents/DiscoverySection";
+import { EquationsSection } from "@/components/lesson/exponents/EquationsSection";
+import { ExponentsSection } from "@/components/lesson/exponents/ExponentsSection";
+import { LessonSummarySection } from "@/components/lesson/exponents/LessonSummarySection";
+import { LogApplicationsSection } from "@/components/lesson/exponents/LogApplicationsSection";
+import { LogLab } from "@/components/lesson/exponents/LogLab";
+import { LogQuizSection } from "@/components/lesson/exponents/LogQuizSection";
+import { PropertiesSection } from "@/components/lesson/exponents/PropertiesSection";
+import { EXPONENTS_LESSON, QUADRATICS_LESSON, getLesson } from "@/lib/lessons";
 import {
   countCompletedSections,
   markLessonStarted,
   markSectionComplete,
   percentComplete,
-  SECTION_IDS,
   useLessonProgress,
   type SectionId,
 } from "@/lib/progress";
 
 type View = SectionId | "overview";
-
-function isSectionId(value: string): value is SectionId {
-  return (SECTION_IDS as readonly string[]).includes(value);
-}
 
 function Check() {
   return (
@@ -57,12 +60,15 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
   const progress = useLessonProgress(lesson.id);
   const [view, setView] = useState<View>("overview");
   const shellRef = useRef<HTMLDivElement>(null);
+  const stepperRef = useRef<HTMLElement>(null);
+
+  const partIds = lesson.parts.map((part) => part.id);
 
   // Read the part from the URL hash on first load and keep it in sync with history and footer navigation.
   useEffect(() => {
     const applyHash = () => {
       const hash = window.location.hash.replace("#", "");
-      setView(isSectionId(hash) ? hash : "overview");
+      setView(partIds.includes(hash) ? hash : "overview");
     };
     applyHash();
     window.addEventListener("hashchange", applyHash);
@@ -73,11 +79,29 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
       window.removeEventListener("popstate", applyHash);
       window.removeEventListener("mathlab:locationchange", applyHash);
     };
-  }, []);
+    // partIds is derived from the lesson, which stays fixed for this shell.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lesson.id]);
 
   useEffect(() => {
     if (view !== "overview") markLessonStarted(lesson.id);
   }, [view, lesson.id]);
+
+  // On narrow screens the part stepper scrolls sideways; keep the active part in view.
+  useEffect(() => {
+    if (view === "overview") return;
+    const nav = stepperRef.current;
+    if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+    const active = nav.querySelector<HTMLElement>(".stepper-item.is-active");
+    if (!active) return;
+    const navRect = nav.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    const left =
+      nav.scrollLeft +
+      (activeRect.left - navRect.left) -
+      (nav.clientWidth - activeRect.width) / 2;
+    nav.scrollTo({ left: Math.max(0, left), behavior: "auto" });
+  }, [view]);
 
   const scrollToTop = useCallback(() => {
     const el = shellRef.current;
@@ -105,12 +129,20 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
     goTo(next);
   };
 
-  const done = countCompletedSections(progress);
-  const percent = percentComplete(progress);
+  const done = countCompletedSections(lesson.id, progress);
+  const percent = percentComplete(lesson.id, progress);
+  const totalParts = lesson.parts.length;
   const partIndex = view === "overview" ? -1 : lesson.parts.findIndex((p) => p.id === view);
   const prevPart = partIndex > 0 ? lesson.parts[partIndex - 1] : null;
-  const nextPart = partIndex >= 0 && partIndex < lesson.parts.length - 1 ? lesson.parts[partIndex + 1] : null;
+  const nextPart = partIndex >= 0 && partIndex < totalParts - 1 ? lesson.parts[partIndex + 1] : null;
   const firstIncomplete = lesson.parts.find((p) => !progress.sections[p.id]) ?? lesson.parts[0];
+  const isQuadratics = lesson.id === QUADRATICS_LESSON.id;
+  const isExponents = lesson.id === EXPONENTS_LESSON.id;
+  const activePart = partIndex >= 0 ? lesson.parts[partIndex] : null;
+  const showExponentFooter =
+    isExponents &&
+    activePart !== null &&
+    ["exponents", "discover", "properties", "equations", "lab", "applications"].includes(activePart.id);
 
   return (
     <div className="lesson-page" ref={shellRef}>
@@ -126,7 +158,7 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
 
           <div className="overview-hero">
             <div className="overview-copy">
-              <p className="eyebrow">{lesson.subject} · Lesson 01</p>
+              <p className="eyebrow">{lesson.subject} · Lesson {lesson.number}</p>
               <h1 className="overview-title">{lesson.title}</h1>
               <p className="overview-lead">{lesson.description}</p>
               <div className="meta-row">
@@ -138,7 +170,7 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
                 <div className="progress-label-row">
                   <span className="progress-caption">Lesson progress</span>
                   <span className="progress-value">
-                    {progress.completed ? "Lesson complete" : `${done} of 4 parts complete`}
+                    {progress.completed ? "Lesson complete" : `${done} of ${totalParts} parts complete`}
                   </span>
                 </div>
                 <div
@@ -164,7 +196,7 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
             </div>
 
             <aside className="overview-aside" aria-label="Lesson at a glance">
-              <span className="overview-aside-label">The MathLab four-part method</span>
+              <span className="overview-aside-label">{lesson.methodLabel}</span>
               <ol className="overview-aside-list">
                 {lesson.parts.map((part) => (
                   <li key={part.id}>
@@ -214,7 +246,7 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
                           {complete ? <><Check /> Complete</> : part.label}
                         </span>
                         <button type="button" className="button button-soft" onClick={() => goTo(part.id)}>
-                          {complete ? "Review" : progress.sections[part.id] ? "Open" : "Open part"}
+                          {complete ? "Review" : "Open part"}
                           <ArrowRight />
                         </button>
                       </div>
@@ -228,7 +260,7 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
       ) : (
         <div className="container lesson-workspace">
           <aside className="lesson-sidebar" aria-label="Lesson navigation">
-            <div className="sidebar-inner">
+            <div className={`sidebar-inner${totalParts > 5 ? " is-scroll" : ""}`}>
               <button type="button" className="sidebar-overview" onClick={() => goTo("overview")}>
                 <ArrowLeft />
                 Lesson overview
@@ -260,7 +292,7 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
               <div className="sidebar-progress">
                 <div className="progress-label-row">
                   <span className="progress-caption">Progress</span>
-                  <span className="progress-value">{done} / 4</span>
+                  <span className="progress-value">{done} / {totalParts}</span>
                 </div>
                 <div className="progress-track progress-track-sm">
                   <div className="progress-fill" style={{ width: `${percent}%` }} />
@@ -275,10 +307,10 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
                 <ArrowLeft />
                 Lesson overview
               </button>
-              <span className="topbar-part">Part {partIndex + 1} of 4 · {lesson.parts[partIndex].title}</span>
+              <span className="topbar-part">Part {partIndex + 1} of {totalParts} · {activePart?.title}</span>
             </div>
 
-            <nav className="mobile-stepper" aria-label="Lesson parts">
+            <nav className="mobile-stepper" aria-label="Lesson parts" ref={stepperRef}>
               {lesson.parts.map((part) => {
                 const active = part.id === view;
                 const complete = progress.sections[part.id];
@@ -297,57 +329,110 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
               })}
             </nav>
 
-            {view === "understand" && (
+            {isQuadratics && (
               <>
-                <UnderstandSection />
-                <div className="lesson-part-footer">
-                  <span className="footer-hint">You have reached the end of Understand.</span>
-                  <button
-                    type="button"
-                    className="button button-primary button-lg"
-                    onClick={() => completeAndGo("understand", "derive")}
-                  >
-                    {progress.sections.understand ? "Continue to Derive" : "Complete & continue to Derive"}
-                    <ArrowRight />
-                  </button>
-                </div>
+                {view === "understand" && (
+                  <>
+                    <UnderstandSection />
+                    <div className="lesson-part-footer">
+                      <span className="footer-hint">You have reached the end of Understand.</span>
+                      <button
+                        type="button"
+                        className="button button-primary button-lg"
+                        onClick={() => completeAndGo("understand", "derive")}
+                      >
+                        {progress.sections.understand ? "Continue to Derive" : "Complete & continue to Derive"}
+                        <ArrowRight />
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {view === "derive" && (
+                  <DeriveSection
+                    completed={progress.sections.derive}
+                    onBack={() => goTo("understand")}
+                    onComplete={() => completeAndGo("derive", "experiment")}
+                  />
+                )}
+
+                {view === "experiment" && (
+                  <>
+                    <ExperimentSection />
+                    <div className="lesson-part-footer">
+                      <button type="button" className="button button-ghost" onClick={() => goTo("derive")}>
+                        <ArrowLeft />
+                        Previous: Derive
+                      </button>
+                      <button
+                        type="button"
+                        className="button button-primary button-lg"
+                        onClick={() => completeAndGo("experiment", "test")}
+                      >
+                        {progress.sections.experiment ? "Continue to Knowledge Check" : "Complete & continue to Knowledge Check"}
+                        <ArrowRight />
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {view === "test" && (
+                  <QuizSection
+                    lessonId={lesson.id}
+                    onGoToPart={(part) => goTo(part)}
+                    onOverview={() => goTo("overview")}
+                  />
+                )}
               </>
             )}
 
-            {view === "derive" && (
-              <DeriveSection
-                completed={progress.sections.derive}
-                onBack={() => goTo("understand")}
-                onComplete={() => completeAndGo("derive", "experiment")}
-              />
-            )}
-
-            {view === "experiment" && (
+            {isExponents && (
               <>
-                <ExperimentSection />
-                <div className="lesson-part-footer">
-                  <button type="button" className="button button-ghost" onClick={() => goTo("derive")}>
-                    <ArrowLeft />
-                    Previous: Derive
-                  </button>
-                  <button
-                    type="button"
-                    className="button button-primary button-lg"
-                    onClick={() => completeAndGo("experiment", "test")}
-                  >
-                    {progress.sections.experiment ? "Continue to Knowledge Check" : "Complete & continue to Knowledge Check"}
-                    <ArrowRight />
-                  </button>
-                </div>
-              </>
-            )}
+                {view === "exponents" && <ExponentsSection />}
+                {view === "discover" && <DiscoverySection />}
+                {view === "properties" && <PropertiesSection />}
+                {view === "equations" && <EquationsSection />}
+                {view === "lab" && <LogLab />}
+                {view === "applications" && <LogApplicationsSection />}
+                {view === "test" && (
+                  <LogQuizSection
+                    lessonId={lesson.id}
+                    onGoToPart={(part) => goTo(part)}
+                    onOverview={() => goTo("overview")}
+                    onContinue={() => goTo("summary")}
+                  />
+                )}
+                {view === "summary" && (
+                  <LessonSummarySection
+                    parts={lesson.parts}
+                    progress={progress}
+                    onGoToPart={(part) => goTo(part)}
+                    onComplete={() => markSectionComplete(lesson.id, "summary")}
+                  />
+                )}
 
-            {view === "test" && (
-              <QuizSection
-                lessonId={lesson.id}
-                onGoToPart={(part) => goTo(part)}
-                onOverview={() => goTo("overview")}
-              />
+                {showExponentFooter && activePart && nextPart && (
+                  <div className="lesson-part-footer">
+                    {prevPart ? (
+                      <button type="button" className="button button-ghost" onClick={() => goTo(prevPart.id)}>
+                        <ArrowLeft />
+                        Previous: {prevPart.title}
+                      </button>
+                    ) : (
+                      <span className="footer-hint">Section {activePart.number} of {String(totalParts).padStart(2, "0")}</span>
+                    )}
+                    <button
+                      type="button"
+                      className="button button-primary button-lg"
+                      onClick={() => completeAndGo(activePart.id, nextPart.id)}
+                    >
+                      {progress.sections[activePart.id] ? "Continue to " : "Complete & continue to "}
+                      {nextPart.title}
+                      <ArrowRight />
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>

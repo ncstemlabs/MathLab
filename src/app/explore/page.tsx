@@ -38,8 +38,9 @@ export default function ExplorePage() {
           <p className="eyebrow">Explore</p>
           <h1 className="page-title">Mathematics is a way of thinking, not a list of facts.</h1>
           <p className="page-lead">
-            MathLab teaches each topic through the same four-part method. You first build the idea,
-            then prove the rule, then use it as a tool, and finally check that you can explain it.
+            MathLab teaches each topic through a consistent method: you build the idea, see why the
+            rule works, use it as a tool, and check that you can explain it. Longer lessons add more
+            guided sections around the same approach.
           </p>
         </div>
       </section>
@@ -63,15 +64,22 @@ export default function ExplorePage() {
       <section className="container page-section" aria-labelledby="start-heading">
         <div className="section-heading">
           <p className="eyebrow">Start here</p>
-          <h2 id="start-heading" className="section-title">The first complete lesson</h2>
+          <h2 id="start-heading" className="section-title">Start with a complete lesson</h2>
           <p className="section-lead">
             Quadratics &amp; Parabolas uses all four stages. Work through it in order, or jump to any
-            part from the lesson navigation.
+            part from the lesson navigation. Exponents &amp; Logarithms extends the same method into
+            eight sections, including an interactive logarithm lab.
           </p>
         </div>
         <FeaturedLessonCard compact />
         <div className="inline-cta">
-          <span>Want to see what else is planned?</span>
+          <span>Ready for logarithms?</span>
+          <Link href="/lessons/exponents-logarithms" className="text-link">
+            Open Exponents &amp; Logarithms
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
           <Link href="/subjects" className="text-link">
             Browse all subjects
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">

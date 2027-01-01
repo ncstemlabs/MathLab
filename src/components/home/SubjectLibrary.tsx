@@ -6,8 +6,8 @@ export function SubjectLibrary({ showIntro = false }: { showIntro?: boolean }) {
     <div className="subject-library">
       {showIntro && (
         <p className="subject-library-note">
-          Algebra is open now with one complete lesson. The other subjects show planned lessons that are
-          still in development. They are not available to open yet.
+          Algebra is open now with two complete lessons. The other subjects show planned lessons that
+          are still in development. They are not available to open yet.
         </p>
       )}
       <div className="subject-grid">

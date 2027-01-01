@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import "./lesson02.css";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 
