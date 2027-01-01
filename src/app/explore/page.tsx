@@ -66,9 +66,10 @@ export default function ExplorePage() {
           <p className="eyebrow">Start here</p>
           <h2 id="start-heading" className="section-title">Start with a complete lesson</h2>
           <p className="section-lead">
-            Quadratics &amp; Parabolas uses all four stages. Work through it in order, or jump to any
-            part from the lesson navigation. Exponents &amp; Logarithms extends the same method into
-            eight sections, including an interactive logarithm lab.
+            Quadratics &amp; Parabolas uses all four stages. Exponents &amp; Logarithms extends the
+            method into eight sections, including an interactive logarithm lab. Angles &amp;
+            Triangles brings the same approach to geometry in nine sections, with animated proofs,
+            draggable diagrams, and a full Triangle Lab.
           </p>
         </div>
         <FeaturedLessonCard compact />
@@ -76,6 +77,12 @@ export default function ExplorePage() {
           <span>Ready for logarithms?</span>
           <Link href="/lessons/exponents-logarithms" className="text-link">
             Open Exponents &amp; Logarithms
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+          <Link href="/lessons/angles-triangles" className="text-link">
+            Open Angles &amp; Triangles
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

@@ -1,0 +1,398 @@
+/* ==========================================================================
+   Lesson 03: Angles & Triangles
+   ========================================================================== */
+
+:root {
+  --geo-blue: #2f63c9;
+  --geo-amber: #946000;
+  --geo-green: #0b7552;
+  --geo-purple: #6b40c2;
+  --geo-pink: #c23f63;
+  --geo-pair-blue: #2f63c9;
+  --geo-pair-amber: #946000;
+  --geo-pair-green: #0b7552;
+  --geo-pair-pink: #c23f63;
+}
+
+html[data-theme="dark"] {
+  --geo-blue: #7ea6ff;
+  --geo-amber: #ffc46b;
+  --geo-green: #4fd6a4;
+  --geo-purple: #c9a6ff;
+  --geo-pink: #ff8fab;
+  --geo-pair-blue: #7ea6ff;
+  --geo-pair-amber: #ffc46b;
+  --geo-pair-green: #4fd6a4;
+  --geo-pair-pink: #ff8fab;
+}
+
+/* Shared geometry pieces */
+.geo-canvas-card { padding: 10px 10px 6px; border-radius: 20px; display: flex; flex-direction: column; gap: 4px; min-width: 0; box-shadow: var(--shadow-sm); }
+.geo-canvas-card .diagram-head { padding: 2px 6px 6px; }
+.geo-canvas-hint { padding: 6px 6px 2px; font-size: 0.8rem; line-height: 1.55; color: var(--canvas-muted); }
+.geo-note-line { font-size: 0.95rem; line-height: 1.65; color: var(--text-2); }
+.geo-note-line strong { color: var(--text); }
+.geo-section { gap: 26px; }
+.geo-bullet-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 0.93rem; line-height: 1.62; color: var(--text-2); }
+.geo-bullet-list li::marker { color: var(--accent); }
+.geo-formula-chip { display: inline-flex; align-items: center; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 7px 11px; font-size: 0.88rem; overflow-x: auto; max-width: 100%; }
+.geo-formula-chip .katex { font-size: 0.98em; }
+.geo-mini-formulas { display: flex; flex-wrap: wrap; gap: 8px; }
+.geo-worked-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.geo-worked-grid .worked-card { height: 100%; }
+.geo-lab-two { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 18px; align-items: start; }
+.geo-side-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.geo-split { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 20px; align-items: start; }
+.geo-figure-panel { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.geo-figure-panel .tri-fig { display: block; width: 100%; height: auto; }
+
+.tri-fig { display: block; width: 100%; height: auto; }
+.tri-fig text { font-family: var(--font-text); font-variant-numeric: tabular-nums; }
+.geo-quiz-svg { display: block; width: 100%; height: auto; border-radius: 10px; }
+.geo-quiz-svg text { font-family: var(--font-text); font-variant-numeric: tabular-nums; }
+.quiz-figure { padding: 8px; max-width: 480px; margin-top: 2px; }
+.quiz-figure .geo-quiz-svg { max-width: 440px; margin: 0 auto; }
+
+/* Chips */
+.geo-chip { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.01em; border: 1px solid transparent; white-space: nowrap; }
+.geo-chip-zero { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+.geo-chip-acute { background: var(--success-soft); color: var(--success); }
+.geo-chip-right { background: var(--accent-soft); color: var(--accent); }
+.geo-chip-obtuse { background: var(--warn-soft); color: var(--warn); }
+.geo-chip-straight { background: var(--surface-2); color: var(--text-2); border-color: var(--border); }
+.geo-chip-reflex { background: rgba(139, 92, 246, 0.14); color: #6d3fd1; }
+.geo-chip-full { background: var(--accent-soft); color: var(--accent); }
+.geo-chip-side { background: var(--surface-2); color: var(--text-2); border-color: var(--border); }
+.geo-chip-invalid { background: var(--danger-soft); color: var(--danger); }
+
+.geo-toggle { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
+.geo-toggle:hover { border-color: var(--border-strong); background: var(--accent-soft); }
+.geo-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.geo-toggle.is-active { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+
+.angle-presets { display: flex; flex-wrap: wrap; gap: 7px; }
+.geo-section .calc-example.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+
+/* Section 01: angle explorer */
+.angle-explorer-block { display: flex; flex-direction: column; }
+.angle-explorer { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 18px; align-items: start; }
+.angle-canvas { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 14px; }
+.angle-canvas.is-interactive { cursor: grab; }
+.angle-canvas.is-interactive.is-dragging { cursor: grabbing; }
+.angle-canvas text, .angle-glyph text, .vertical-svg text, .angle-pair-svg text, .transversal-svg text, .ineq-svg text { font-family: var(--font-text); font-variant-numeric: tabular-nums; }
+.angle-glyph { display: block; width: 100%; max-width: 132px; height: auto; }
+.angle-controls { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.angle-readout { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.angle-readout-label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; }
+.angle-readout-value { display: block; font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.angle-live-desc { font-size: 0.92rem; line-height: 1.6; color: var(--text-2); background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
+.angle-live-desc strong { color: var(--text); }
+
+.angle-type-explorer { display: flex; flex-direction: column; gap: 18px; }
+.angle-type-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.angle-type-card { display: flex; flex-direction: column; align-items: stretch; gap: 10px; text-align: left; padding: 12px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: var(--font-text); cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease; min-width: 0; }
+.angle-type-card:hover { border-color: var(--border-strong); }
+.angle-type-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.angle-type-card.is-active { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow-sm); }
+.angle-type-glyph-wrap { display: flex; justify-content: center; background: var(--canvas); border-radius: 12px; padding: 6px 4px; border: 1px solid var(--canvas-border); }
+.angle-type-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.angle-type-name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; letter-spacing: -0.015em; }
+.angle-type-range { font-size: 0.78rem; color: var(--muted); overflow-x: auto; }
+.angle-type-range .katex { font-size: 0.95em; }
+.angle-type-desc { font-size: 0.84rem; line-height: 1.5; color: var(--text-2); }
+
+.angle-pair-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.angle-pair-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-sm); min-width: 0; }
+.angle-pair-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.angle-pair-formula { margin-top: 4px; font-size: 0.95rem; }
+.angle-pair-formula .katex { font-size: 1.05em; }
+.angle-pair-card .dark-canvas { padding: 8px; }
+.angle-pair-svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.angle-pair-equation { display: flex; align-items: baseline; justify-content: center; gap: 10px; flex-wrap: wrap; background: var(--surface-2); border-radius: 14px; padding: 10px 12px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.angle-pair-a { color: var(--accent); }
+.angle-pair-b { color: var(--warn); }
+.angle-pair-total { color: var(--success); }
+.angle-pair-op { color: var(--muted); font-weight: 600; }
+
+.vertical-lab { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 18px; align-items: start; }
+.vertical-svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.vertical-controls { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.angle-values-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.geo-values-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.angle-value-chip { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); font-variant-numeric: tabular-nums; }
+.angle-value-chip.is-active { background: var(--accent-soft); }
+.angle-value-name { font-size: 0.8rem; color: var(--muted); font-weight: 650; }
+.angle-value-num { font-weight: 700; font-size: 0.92rem; }
+.angle-pair-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.angle-pair-reason { background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.62; color: var(--text-2); }
+
+/* Section 02: transversals */
+.transversal-svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.relation-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+.relation-readout { gap: 12px; }
+.relation-readout-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.relation-pair-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.relation-pair-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.relation-dot { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; }
+.relation-pair-text { flex: 1; min-width: 0; color: var(--text-2); }
+.relation-pair-verdict { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+
+/* Section 03: triangle classification */
+.geo-type-list { display: flex; flex-direction: column; gap: 16px; }
+.geo-type-card { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 20px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 16px; box-shadow: var(--shadow-sm); min-width: 0; }
+.geo-type-blue { border-top: 3px solid #5fa8ff; }
+.geo-type-amber { border-top: 3px solid #ffb547; }
+.geo-type-green { border-top: 3px solid #3ddc97; }
+.geo-type-figure { padding: 8px; }
+.geo-type-copy { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; min-width: 0; }
+.geo-type-title { font-size: clamp(1.2rem, 2vw, 1.45rem); letter-spacing: -0.025em; font-weight: 700; }
+
+/* Section 04: animated proofs */
+.proof-player { display: flex; flex-direction: column; gap: 14px; }
+.proof-canvas { padding: 10px 10px 6px; }
+.proof-svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+.proof-svg text { font-family: var(--font-text); font-variant-numeric: tabular-nums; }
+.proof-fade { transition: opacity 0.45s ease; }
+.proof-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 12px 14px; }
+.proof-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.proof-buttons .button { min-height: 38px; padding: 0 14px; font-size: 0.86rem; }
+.proof-step-track { display: flex; gap: 5px; align-items: center; margin-left: auto; }
+.proof-dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--muted); font-size: 0.76rem; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.proof-dot:hover { border-color: var(--accent); color: var(--accent); }
+.proof-dot.is-done { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.proof-dot.is-active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.proof-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.proof-progress-text { font-size: 0.8rem; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.proof-explain { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow-sm); }
+.proof-explain-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; color: var(--accent); }
+.proof-explain-title { font-size: 1.18rem; letter-spacing: -0.02em; font-weight: 700; }
+.proof-explain-text { font-size: 0.96rem; line-height: 1.68; color: var(--text-2); }
+.proof-equation { margin-top: 4px; background: var(--canvas); border: 1px solid var(--canvas-border); border-radius: 14px; padding: 10px 14px; overflow-x: auto; }
+.proof-equation .katex { color: var(--canvas-text); font-size: 1.05em; }
+.proof-equation .katex-display { margin: 0; }
+.equation-strip { background: var(--canvas); border: 1px solid var(--canvas-border); border-radius: 16px; padding: 12px 14px; overflow-x: auto; }
+.equation-strip .katex { color: var(--canvas-text); font-size: 1.05em; }
+.equation-strip .katex-display { margin: 0; }
+
+/* Section 04: triangle inequality experiment */
+.ineq-experiment { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 18px; align-items: start; }
+.ineq-canvas { padding: 10px 10px 6px; }
+.ineq-svg { display: block; width: 100%; height: auto; }
+.ineq-canvas .canvas-badge.ineq-badge-ok { background: rgba(61, 220, 151, 0.18); color: #3ddc97; }
+.ineq-canvas .canvas-badge.ineq-badge-bad { background: rgba(255, 143, 171, 0.16); color: #ff8fab; }
+.ineq-controls { gap: 14px; }
+.ineq-sliders { display: flex; flex-direction: column; gap: 12px; }
+.ineq-status { border-radius: 14px; padding: 11px 13px; font-size: 0.9rem; line-height: 1.6; border: 1px solid transparent; color: var(--text-2); }
+.ineq-status strong { font-weight: 700; }
+.ineq-status.is-valid { background: var(--success-soft); border-color: rgba(12, 122, 85, 0.25); }
+.ineq-status.is-valid strong { color: var(--success); }
+.ineq-status.is-flat { background: var(--warn-soft); border-color: rgba(180, 118, 10, 0.25); }
+.ineq-status.is-flat strong { color: var(--warn); }
+.ineq-status.is-invalid { background: var(--danger-soft); border-color: rgba(179, 50, 69, 0.25); }
+.ineq-status.is-invalid strong { color: var(--danger); }
+.ineq-checks { display: flex; flex-direction: column; gap: 6px; }
+.ineq-check { display: grid; grid-template-columns: 20px minmax(0, 0.85fr) minmax(0, 1.35fr) auto; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.ineq-check-icon { font-weight: 800; text-align: center; }
+.ineq-check-formula { font-weight: 650; color: var(--text); white-space: nowrap; }
+.ineq-check-values { color: var(--text-2); }
+.ineq-check-verdict { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; font-weight: 700; }
+.ineq-check.is-pass .ineq-check-icon, .ineq-check.is-pass .ineq-check-verdict { color: var(--success); }
+.ineq-check.is-fail { background: var(--danger-soft); border-color: rgba(179, 50, 69, 0.2); }
+.ineq-check.is-fail .ineq-check-icon, .ineq-check.is-fail .ineq-check-verdict { color: var(--danger); }
+
+/* Section 05: special lines constructions */
+.geo-construction { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 22px; align-items: start; }
+.geo-construction-copy { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.geo-construction-wide { grid-template-columns: minmax(0, 1fr); }
+.geo-construction-wide .construct-canvas { max-width: 660px; margin: 0 auto; width: 100%; }
+.construct-canvas { padding: 10px 10px 8px; }
+.construct-svg { display: block; width: 100%; height: auto; max-width: 600px; margin: 0 auto; }
+.construct-svg text { font-family: var(--font-text); font-variant-numeric: tabular-nums; }
+.center-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 8px 8px 4px; border-top: 1px solid var(--canvas-border); margin-top: 2px; }
+.center-legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--canvas-muted); }
+.center-legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.center-legend-letter { font-weight: 800; font-size: 0.82rem; }
+.center-legend-name { color: var(--canvas-text); font-weight: 600; }
+.center-legend-sub { color: var(--canvas-muted); }
+.center-name { font-weight: 650; white-space: nowrap; }
+.center-name-blue { color: #2f63c9; }
+.center-name-amber { color: #946000; }
+.center-name-green { color: #0b7552; }
+.center-name-purple { color: #6b40c2; }
+html[data-theme="dark"] .center-name-blue { color: #7ea6ff; }
+html[data-theme="dark"] .center-name-amber { color: #ffc46b; }
+html[data-theme="dark"] .center-name-green { color: #4fd6a4; }
+html[data-theme="dark"] .center-name-purple { color: #c9a6ff; }
+
+/* Section 06: Triangle Lab */
+.lab-tabs { display: flex; gap: 6px; padding: 6px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; overflow-x: auto; scrollbar-width: thin; }
+.lab-tab { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer; text-align: left; white-space: nowrap; flex: 1 1 0; min-width: 0; font-family: var(--font-text); transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.lab-tab:hover { color: var(--text); background: var(--surface); }
+.lab-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lab-tab.is-active { background: var(--surface); color: var(--text); border-color: var(--border); box-shadow: var(--shadow-sm); }
+.lab-tab-letter { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-3); color: var(--muted); font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; }
+.lab-tab.is-active .lab-tab-letter { background: var(--accent); color: var(--on-accent); }
+.lab-tab-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.lab-tab-label { font-size: 0.88rem; font-weight: 650; }
+.lab-tab-sub { font-size: 0.72rem; color: var(--muted); }
+.lab-panel { margin-top: 4px; }
+.lab-panel:focus-visible { outline-offset: 8px; }
+.lab-panel-body { display: flex; flex-direction: column; gap: 18px; }
+.lab-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.92fr); gap: 18px; align-items: start; }
+.lab-board-card { padding: 10px 10px 6px; }
+.tri-board { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 12px; }
+.tri-board text { font-family: var(--font-text); font-variant-numeric: tabular-nums; }
+.tri-handle { cursor: grab; outline: none; }
+.tri-handle.is-active { cursor: grabbing; }
+.tri-handle:hover .tri-handle-ring { stroke: rgba(238, 243, 255, 0.6); }
+.tri-handle:focus-visible .tri-handle-ring { stroke: #eef3ff; stroke-width: 2.5; }
+.lab-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.lab-readout { gap: 12px; padding: 18px 18px; }
+.lab-readout-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lab-unit-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 9px; }
+.lab-warning { background: var(--danger-soft); border: 1px solid rgba(179, 50, 69, 0.25); border-radius: 14px; padding: 10px 12px; font-size: 0.86rem; line-height: 1.55; color: var(--text-2); }
+.lab-warning strong { color: var(--danger); }
+.readout-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.readout-section { border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.readout-section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; font-weight: 700; color: var(--muted); }
+.readout-sum { font-size: 0.76rem; letter-spacing: 0; text-transform: none; color: var(--text-2); font-weight: 650; font-variant-numeric: tabular-nums; }
+.readout-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.readout-row { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.readout-dot { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; }
+.readout-dot-ext { background: #ff8fab; }
+.readout-name { flex: 1; min-width: 0; display: inline-flex; align-items: baseline; gap: 6px; }
+.readout-symbol { font-family: var(--font-display); font-weight: 700; font-style: italic; }
+.readout-def { font-size: 0.78rem; color: var(--muted); }
+.readout-symbol-ext { color: var(--geo-pink); font-style: normal; font-family: var(--font-text); font-size: 0.82rem; font-weight: 650; }
+.readout-value { font-weight: 650; font-variant-numeric: tabular-nums; }
+.readout-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+.readout-metric { background: var(--surface-2); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 1px; }
+.readout-metric span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+.readout-metric strong { font-size: 1.08rem; font-variant-numeric: tabular-nums; }
+.readout-footnote { font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
+.geo-section .lab-presets { gap: 7px; }
+.geo-section .lab-presets .calc-example { padding: 6px 10px; font-size: 0.8rem; }
+.lab-controls-title { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; color: var(--muted); }
+.tri-lab-figure { display: block; width: 100%; height: auto; }
+.angle-triple { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.angle-triple-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 9px 11px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.angle-triple-item.is-computed { grid-column: 1 / -1; background: var(--accent-soft); }
+.angle-triple-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; line-height: 1.35; }
+.angle-triple-value { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+
+/* Part D: construction toggles and center readout */
+.construct-toggles { display: flex; flex-direction: column; gap: 8px; }
+.construct-toggle { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: var(--font-text); cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.construct-toggle:hover { border-color: var(--border-strong); }
+.construct-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.construct-toggle.is-active { border-color: var(--accent); background: var(--accent-soft); }
+.construct-toggle-dot { flex: 0 0 11px; width: 11px; height: 11px; border-radius: 50%; margin-top: 4px; }
+.construct-toggle-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.construct-toggle-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.construct-toggle-name { font-size: 0.9rem; font-weight: 650; }
+.construct-toggle-center { font-size: 0.74rem; font-weight: 650; color: var(--muted); }
+.construct-toggle-desc { font-size: 0.78rem; line-height: 1.45; color: var(--text-2); }
+.construct-toggle-switch { flex: 0 0 34px; width: 34px; height: 20px; border-radius: 999px; background: var(--surface-3); position: relative; transition: background-color 0.15s ease; margin-top: 2px; }
+.construct-toggle-switch span { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: transform 0.15s ease; }
+.construct-toggle.is-active .construct-toggle-switch { background: var(--accent); }
+.construct-toggle.is-active .construct-toggle-switch span { transform: translateX(14px); }
+.center-readout-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.center-readout-row { display: flex; align-items: flex-start; gap: 9px; padding: 9px 10px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border); }
+.center-readout-main { flex: 1; min-width: 0; }
+.center-readout-name { font-size: 0.87rem; font-weight: 650; }
+.center-readout-note { font-size: 0.76rem; line-height: 1.45; color: var(--muted); margin-top: 1px; }
+.center-readout-coord { font-size: 0.8rem; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-2); }
+
+/* Part E: geometry challenge mode */
+.challenge-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-sm); }
+.challenge-layout { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 20px; align-items: start; }
+.challenge-figure { padding: 10px; }
+.challenge-figure .geo-quiz-svg, .challenge-figure .tri-fig { display: block; width: 100%; height: auto; max-width: 460px; margin: 0 auto; }
+.challenge-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.challenge-body .practice-form .numeric-wrap { max-width: 100%; }
+.challenge-body .numeric-field input { background: var(--surface-2); }
+
+/* Section 07: real-world applications (scoped so shared app-* classes in other lessons are untouched) */
+.geo-section .app-concept-formula { margin-top: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; overflow-x: auto; }
+.geo-section .app-concept-formula .katex { font-size: 1.02em; }
+.geo-section .app-concept-formula .katex-display { margin: 0; }
+.geo-section .app-figure-wrap { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.geo-section .app-figure { padding: 8px; }
+.geo-section .app-figure .geo-quiz-svg, .geo-section .app-figure .tri-fig { display: block; width: 100%; height: auto; max-width: 440px; margin: 0 auto; }
+.geo-section .app-svg { border-radius: 12px; }
+.geo-section .app-example-text { font-size: 0.85rem; line-height: 1.6; color: var(--canvas-muted); margin-top: 8px; }
+.geo-section .app-example-text strong { color: var(--canvas-text); }
+.geo-section .app-example-text .katex { color: var(--canvas-text); }
+.geo-section .app-model-box .katex-display { margin: 6px 0 2px; }
+.geo-section .app-block { display: flex; flex-direction: column; gap: 4px; }
+.mini-choice-deck { display: flex; flex-direction: column; }
+
+/* Section 09: reference tweaks */
+.geo-reference-section .recap-formulas li { font-size: 0.88rem; line-height: 1.55; color: var(--text-2); }
+.geo-reference-section .recap-formulas li strong { color: var(--text); }
+.geo-reference-section .reference-note .katex { font-size: 0.95em; }
+.geo-reference-section .completion-main.is-pending .completion-mark { background: var(--surface-2); color: var(--muted); }
+
+/* Dark theme adjustments */
+html[data-theme="dark"] .geo-chip-reflex { color: #d6bcff; }
+
+/* Compact lab tabs when the content column is too narrow for sublabels */
+@media (max-width: 1500px) {
+  .lab-tab { justify-content: center; padding: 10px 8px; gap: 8px; }
+  .lab-tab-sub { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proof-fade { transition: none; }
+  .construct-toggle-switch, .construct-toggle-switch span { transition: none; }
+}
+
+@media (max-width: 1000px) {
+  .lab-layout, .geo-lab-two, .angle-explorer, .vertical-lab, .geo-construction, .ineq-experiment, .challenge-layout { grid-template-columns: minmax(0, 1fr); }
+  .geo-construction .construct-canvas { max-width: 640px; margin: 0 auto; width: 100%; }
+}
+
+@media (max-width: 900px) {
+  .geo-split, .geo-type-card, .angle-pair-grid, .geo-worked-grid { grid-template-columns: minmax(0, 1fr); }
+  .geo-type-card { gap: 12px; }
+  .angle-type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .geo-canvas-card { padding: 8px 8px 4px; border-radius: 18px; }
+  .angle-controls, .vertical-controls, .angle-pair-card, .proof-explain, .challenge-card { padding: 16px; border-radius: 18px; }
+  .geo-section .lab-controls, .geo-section .info-card.lab-readout { padding: 16px; border-radius: 18px; }
+  .angle-type-grid { gap: 10px; }
+  .angle-type-card { padding: 10px; }
+  .angle-type-desc { font-size: 0.8rem; }
+  .geo-values-8 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof-controls { padding: 10px 12px; gap: 8px 10px; }
+  .proof-buttons .button { min-height: 36px; padding: 0 11px; font-size: 0.82rem; }
+  .proof-step-track { margin-left: 0; }
+  .proof-progress-text { margin-left: auto; }
+  .ineq-check { grid-template-columns: 18px minmax(0, 1fr) auto; }
+  .ineq-check-values { grid-column: 2 / -1; grid-row: 2; }
+  .ineq-check-verdict { grid-column: 3; grid-row: 1; }
+  .lab-tabs { border-radius: 16px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 5px; overflow: visible; }
+  .lab-tab { flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px; padding: 7px 2px; white-space: normal; text-align: center; border-radius: 12px; }
+  .lab-tab-letter { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 8px; font-size: 0.72rem; }
+  .lab-tab-text { align-items: center; }
+  .lab-tab-sub { display: none; }
+  .lab-tab-label { font-size: 0.66rem; line-height: 1.15; white-space: normal; overflow-wrap: normal; }
+  .transversal-svg .transversal-angle-label { font-size: 21px; }
+  .transversal-svg .transversal-line-label { font-size: 17px; }
+  .tri-board text { font-size: 19px; }
+  .geo-type-card { padding: 12px; }
+  .geo-reference-section .reference-card { padding: 18px; border-radius: 20px; }
+  .challenge-card .practice-head { gap: 8px; }
+}
+
+@media (max-width: 420px) {
+  .angle-type-grid { grid-template-columns: minmax(0, 1fr); }
+  .angle-type-card { flex-direction: row; align-items: center; }
+  .angle-type-glyph-wrap { flex: 0 0 96px; }
+  .angle-triple { grid-template-columns: minmax(0, 1fr); }
+  .proof-buttons .button { flex: 1 1 auto; }
+  .lab-tab-letter { flex-basis: 24px; width: 24px; height: 24px; font-size: 0.74rem; }
+}
+

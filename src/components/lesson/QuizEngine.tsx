@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { GeometryFigureView } from "@/components/graph/GeometryQuizFigure";
 import { LogPreviewPlot } from "@/components/graph/LogPreviewPlot";
 import { ParabolaPlot } from "@/components/graph/ParabolaPlot";
 import { Math as Tex, RichText } from "@/components/ui/Math";
@@ -319,6 +320,12 @@ export function QuizEngine({
               <span className="pill pill-soft">{typeLabel(question.type)}</span>
             </div>
             <h2 className="quiz-prompt" ref={promptRef} tabIndex={-1}><RichText text={question.prompt} /></h2>
+
+            {question.figure && (
+              <div className="quiz-graph dark-canvas quiz-figure">
+                <GeometryFigureView figure={question.figure} />
+              </div>
+            )}
 
             {question.graph && (
               <div className="quiz-graph dark-canvas">

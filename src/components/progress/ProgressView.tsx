@@ -126,6 +126,9 @@ export function ProgressView() {
               <Link href="/lessons/exponents-logarithms" className="button button-ghost">
                 Start Exponents &amp; Logarithms
               </Link>
+              <Link href="/lessons/angles-triangles" className="button button-ghost">
+                Start Angles &amp; Triangles
+              </Link>
             </div>
           </div>
         )}

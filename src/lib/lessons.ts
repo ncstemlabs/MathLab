@@ -176,7 +176,108 @@ export const EXPONENTS_LESSON: LessonDefinition = {
   ],
 };
 
-export const LESSONS: LessonDefinition[] = [QUADRATICS_LESSON, EXPONENTS_LESSON];
+export const GEOMETRY_LESSON: LessonDefinition = {
+  id: "angles-triangles",
+  slug: "angles-triangles",
+  number: "03",
+  subjectId: "geometry",
+  subject: "Geometry",
+  title: "Angles & Triangles",
+  shortTitle: "Angles & Triangles",
+  description:
+    "Explore geometric relationships, discover triangle properties, and understand the mathematics behind shapes.",
+  duration: "45 min",
+  difficulty: "Beginner → Intermediate",
+  level: "Core",
+  methodLabel: "Your nine-section roadmap",
+  objectives: [
+    "Identify and classify angles",
+    "Calculate unknown angles using geometric relationships",
+    "Understand parallel lines and transversals",
+    "Classify triangles by sides and angles",
+    "Apply the triangle angle sum theorem",
+    "Understand exterior angles",
+    "Apply the triangle inequality theorem",
+    "Understand medians, altitudes, perpendicular bisectors, and angle bisectors",
+    "Solve geometry problems using mathematical reasoning",
+  ],
+  parts: [
+    {
+      id: "angles",
+      number: "01",
+      title: "Understanding Angles",
+      label: "Types & pairs",
+      summary:
+        "What an angle is, how angles are classified, complementary and supplementary pairs, and vertical angles.",
+    },
+    {
+      id: "transversals",
+      number: "02",
+      title: "Parallel Lines and Transversals",
+      label: "Angle relationships",
+      summary:
+        "Corresponding, alternate, and same-side angles formed when a transversal crosses parallel lines.",
+    },
+    {
+      id: "triangles",
+      number: "03",
+      title: "Understanding Triangles",
+      label: "Sides & angles",
+      summary:
+        "The parts of a triangle and how to classify triangles by sides and by angles.",
+    },
+    {
+      id: "theorems",
+      number: "04",
+      title: "The Triangle Theorems",
+      label: "Proofs & practice",
+      summary:
+        "Animated proofs of the angle sum and exterior angle theorems, plus the triangle inequality experiment.",
+    },
+    {
+      id: "centers",
+      number: "05",
+      title: "Special Lines in Triangles",
+      label: "Centers & circles",
+      summary:
+        "Medians, altitudes, perpendicular bisectors, and angle bisectors, with the centroid, orthocenter, circumcenter, and incenter.",
+    },
+    {
+      id: "lab",
+      number: "06",
+      title: "Interactive Triangle Lab",
+      label: "Laboratory",
+      summary:
+        "Drag vertices, change angles, test side lengths, explore centers, and solve geometry challenges.",
+    },
+    {
+      id: "applications",
+      number: "07",
+      title: "Real-World Applications",
+      label: "In context",
+      summary:
+        "Gable roofs, Warren trusses, river surveying, computer graphics, and a 60-80-100 machined bracket.",
+    },
+    {
+      id: "test",
+      number: "08",
+      title: "Knowledge Check",
+      label: "13 questions",
+      summary:
+        "Thirteen questions with diagrams, immediate feedback, and explanations, covering the whole lesson.",
+    },
+    {
+      id: "reference",
+      number: "09",
+      title: "Formula Reference",
+      label: "Recap & formulas",
+      summary:
+        "A concise recap, a formula reference sheet you can revisit, and your completion button.",
+    },
+  ],
+};
+
+export const LESSONS: LessonDefinition[] = [QUADRATICS_LESSON, EXPONENTS_LESSON, GEOMETRY_LESSON];
 
 export function getLesson(id: string): LessonDefinition | undefined {
   return LESSONS.find((lesson) => lesson.id === id || lesson.slug === id);
@@ -227,7 +328,12 @@ export const SUBJECTS: Subject[] = [
     blurb: "Shapes, sizes, and the logic of space.",
     mark: "△",
     lessons: [
-      { title: "Angles & Triangles", status: "upcoming" },
+      {
+        title: "Angles & Triangles",
+        status: "available",
+        lessonId: "angles-triangles",
+        note: "Full lesson · 45 min",
+      },
       { title: "Circles", status: "upcoming" },
       { title: "Proof & Reasoning", status: "upcoming" },
     ],
@@ -286,7 +392,7 @@ export const SUBJECT_IDS = ["algebra", "geometry", "trigonometry", "calculus", "
 export type SubjectId = (typeof SUBJECT_IDS)[number];
 export const SUBJECT_LESSON_MAP: Record<SubjectId, string[]> = {
   algebra: ["quadratics", "exponents-logarithms"],
-  geometry: [],
+  geometry: ["angles-triangles"],
   trigonometry: [],
   calculus: [],
   "probability-statistics": [],

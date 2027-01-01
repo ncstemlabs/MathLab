@@ -9,12 +9,24 @@ export type QuizGraph =
   | { kind: "parabola"; a: number; b: number; c: number; ariaLabel?: string }
   | { kind: "log"; base: number; ariaLabel?: string };
 
+export type GeometryFigure =
+  | { kind: "vertical-angles"; angle: number; unknown: "vertical" | "adjacent"; ariaLabel?: string }
+  | {
+      kind: "parallel-angles";
+      angle: number;
+      relation: "corresponding" | "same-side-interior" | "alternate-interior";
+      ariaLabel?: string;
+    }
+  | { kind: "triangle-angles"; angles: [number | null, number | null, number | null]; ariaLabel?: string }
+  | { kind: "exterior-angle"; a: number; b: number | null; exterior: number | null; ariaLabel?: string };
+
 export interface QuizQuestion {
   id: string;
   type: "mc" | "numeric" | "expression";
   category: string;
   prompt: string;
   graph?: QuizGraph;
+  figure?: GeometryFigure;
   choices?: QuizChoice[];
   answer?: number;
   tolerance?: number;
