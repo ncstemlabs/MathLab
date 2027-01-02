@@ -141,6 +141,9 @@ export function ProgressView() {
               <Link href="/lessons/counting-probability" className="button button-ghost">
                 Start Counting &amp; Probability
               </Link>
+              <Link href="/lessons/polynomials" className="button button-ghost">
+                Start Polynomials
+              </Link>
             </div>
           </div>
         )}

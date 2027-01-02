@@ -7,7 +7,8 @@ export interface QuizChoice {
 
 export type QuizGraph =
   | { kind: "parabola"; a: number; b: number; c: number; ariaLabel?: string }
-  | { kind: "log"; base: number; ariaLabel?: string };
+  | { kind: "log"; base: number; ariaLabel?: string }
+  | { kind: "polynomial"; coeffs: number[]; ariaLabel?: string };
 
 export type GeometryFigure =
   | { kind: "vertical-angles"; angle: number; unknown: "vertical" | "adjacent"; ariaLabel?: string }

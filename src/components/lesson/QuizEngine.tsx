@@ -5,6 +5,7 @@ import { DataFigureView } from "@/components/graph/DataCharts";
 import { GeometryFigureView } from "@/components/graph/GeometryQuizFigure";
 import { LogPreviewPlot } from "@/components/graph/LogPreviewPlot";
 import { ParabolaPlot } from "@/components/graph/ParabolaPlot";
+import { PolynomialPlot } from "@/components/graph/PolynomialCharts";
 import { Math as Tex, RichText } from "@/components/ui/Math";
 import type { LessonPart } from "@/lib/lessons";
 import { recordQuizResult, useLessonProgress, type SectionId } from "@/lib/progress";
@@ -338,6 +339,14 @@ export function QuizEngine({
               <div className="quiz-graph dark-canvas">
                 {question.graph.kind === "log" ? (
                   <LogPreviewPlot base={question.graph.base} ariaLabel={question.graph.ariaLabel} />
+                ) : question.graph.kind === "polynomial" ? (
+                  <PolynomialPlot
+                    coeffs={question.graph.coeffs}
+                    compact
+                    bare
+                    height={260}
+                    ariaLabel={question.graph.ariaLabel ?? "Graph of a polynomial."}
+                  />
                 ) : (
                   <ParabolaPlot
                     a={question.graph.a}

@@ -62,9 +62,18 @@ import { ProbabilityDeriveSection } from "@/components/lesson/probability/Derive
 import { ProbabilityExperimentSection } from "@/components/lesson/probability/ExperimentSection";
 import { ProbabilityQuizSection } from "@/components/lesson/probability/ProbabilityQuizSection";
 import { ProbabilityReferenceSection } from "@/components/lesson/probability/ProbabilityReferenceSection";
+import { PolynomialDeriveSection } from "@/components/lesson/polynomials/DeriveSection";
+import { PolynomialExperimentSection } from "@/components/lesson/polynomials/ExperimentSection";
+import { PolynomialQuizSection } from "@/components/lesson/polynomials/PolynomialQuizSection";
+import { PolynomialReferenceSection } from "@/components/lesson/polynomials/PolynomialReferenceSection";
+import { PolynomialsBasicsSection, TypesDegreesSection } from "@/components/lesson/polynomials/UnderstandBasics";
+import { DivisionSection, FactoringSection } from "@/components/lesson/polynomials/UnderstandDivision";
+import { AddSubtractSection, MultiplySection, SpecialProductsSection } from "@/components/lesson/polynomials/UnderstandOperations";
+import { GraphsSection, ZerosRootsSection } from "@/components/lesson/polynomials/UnderstandRootsGraphs";
 import {
   COUNTING_PROBABILITY_LESSON,
   DESCRIBING_DATA_LESSON,
+  POLYNOMIALS_LESSON,
   EXPONENTS_LESSON,
   GEOMETRY_LESSON,
   QUADRATICS_LESSON,
@@ -200,6 +209,7 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
   const isUnitCircle = lesson.id === UNIT_CIRCLE_LESSON.id;
   const isDescribingData = lesson.id === DESCRIBING_DATA_LESSON.id;
   const isCountingProbability = lesson.id === COUNTING_PROBABILITY_LESSON.id;
+  const isPolynomials = lesson.id === POLYNOMIALS_LESSON.id;
   const activePart = partIndex >= 0 ? lesson.parts[partIndex] : null;
   const showExponentFooter =
     isExponents &&
@@ -248,6 +258,22 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
       "unions-intersections",
       "conditional",
       "independence",
+      "derive",
+      "experiment",
+    ].includes(activePart.id);
+  const showPolynomialFooter =
+    isPolynomials &&
+    activePart !== null &&
+    [
+      "polynomials-basics",
+      "types-degrees",
+      "add-subtract",
+      "multiply",
+      "special-products",
+      "division",
+      "factoring",
+      "zeros-roots",
+      "graphs",
       "derive",
       "experiment",
     ].includes(activePart.id);
@@ -740,6 +766,60 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
                 )}
 
                 {showCountingProbabilityFooter && activePart && nextPart && (
+                  <div className="lesson-part-footer">
+                    {prevPart ? (
+                      <button type="button" className="button button-ghost" onClick={() => goTo(prevPart.id)}>
+                        <ArrowLeft />
+                        Previous: {prevPart.title}
+                      </button>
+                    ) : (
+                      <span className="footer-hint">Section {activePart.number} of {String(totalParts).padStart(2, "0")}</span>
+                    )}
+                    <button
+                      type="button"
+                      className="button button-primary button-lg"
+                      onClick={() => completeAndGo(activePart.id, nextPart.id)}
+                    >
+                      {progress.sections[activePart.id] ? "Continue to " : "Complete & continue to "}
+                      {nextPart.title}
+                      <ArrowRight />
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+
+            {isPolynomials && (
+              <>
+                {view === "polynomials-basics" && <PolynomialsBasicsSection />}
+                {view === "types-degrees" && <TypesDegreesSection />}
+                {view === "add-subtract" && <AddSubtractSection />}
+                {view === "multiply" && <MultiplySection />}
+                {view === "special-products" && <SpecialProductsSection />}
+                {view === "division" && <DivisionSection />}
+                {view === "factoring" && <FactoringSection />}
+                {view === "zeros-roots" && <ZerosRootsSection />}
+                {view === "graphs" && <GraphsSection />}
+                {view === "derive" && <PolynomialDeriveSection />}
+                {view === "experiment" && <PolynomialExperimentSection />}
+                {view === "test" && (
+                  <PolynomialQuizSection
+                    lessonId={lesson.id}
+                    onGoToPart={(part) => goTo(part)}
+                    onOverview={() => goTo("overview")}
+                    onContinue={() => goTo("reference")}
+                  />
+                )}
+                {view === "reference" && (
+                  <PolynomialReferenceSection
+                    parts={lesson.parts}
+                    progress={progress}
+                    onGoToPart={(part) => goTo(part)}
+                    onComplete={() => markSectionComplete(lesson.id, "reference")}
+                  />
+                )}
+
+                {showPolynomialFooter && activePart && nextPart && (
                   <div className="lesson-part-footer">
                     {prevPart ? (
                       <button type="button" className="button button-ghost" onClick={() => goTo(prevPart.id)}>

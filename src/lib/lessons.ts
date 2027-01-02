@@ -748,6 +748,138 @@ export const COUNTING_PROBABILITY_LESSON: LessonDefinition = {
   ],
 };
 
+export const POLYNOMIALS_LESSON: LessonDefinition = {
+  id: "polynomials",
+  slug: "polynomials",
+  number: "10",
+  subjectId: "algebra",
+  subject: "Algebra",
+  title: "Polynomials",
+  shortTitle: "Polynomials",
+  description:
+    "Build, combine, factor, divide, and graph polynomials. Discover why zeros, factors, and end behavior connect.",
+  duration: "60 min",
+  difficulty: "Intermediate",
+  level: "Core",
+  methodLabel: "Your thirteen-part interactive roadmap",
+  objectives: [
+    "Identify polynomials, classify them by degree and terms, and explain why exponents must be non-negative whole numbers",
+    "Add, subtract, and multiply polynomials using like terms and the distributive property",
+    "Recognise and apply the square of a sum, square of a difference, and difference of squares",
+    "Divide polynomials with long division and synthetic division, then verify the division identity",
+    "Factor polynomials using GCF, trinomial patterns, special products, and grouping, and check by multiplying",
+    "Use the Factor Theorem and Remainder Theorem to connect zeros, factors, and division",
+    "Interpret polynomial graphs: end behavior, multiplicity, turning points, and degree bounds",
+    "Experiment with the Polynomial Explorer and test your understanding with immediate feedback",
+  ],
+  parts: [
+    {
+      id: "polynomials-basics",
+      number: "01",
+      title: "What Are Polynomials?",
+      label: "Terms, degrees & standard form",
+      summary:
+        "Variables, coefficients, constants, terms, exponents, degree, leading coefficient, and standard form, with polynomial and non-polynomial examples and a classification exercise.",
+    },
+    {
+      id: "types-degrees",
+      number: "02",
+      title: "Types and Degrees",
+      label: "Classify & name",
+      summary:
+        "Constant, linear, quadratic, cubic, quartic, and higher-degree polynomials; monomials, binomials, and trinomials; degree with zero coefficients and the zero polynomial.",
+    },
+    {
+      id: "add-subtract",
+      number: "03",
+      title: "Adding & Subtracting",
+      label: "Like terms & signs",
+      summary:
+        "Like terms, combining coefficients, adding and subtracting polynomials, distributing negative signs, and writing results in standard form.",
+    },
+    {
+      id: "multiply",
+      number: "04",
+      title: "Multiplying Polynomials",
+      label: "Distribution & FOIL",
+      summary:
+        "The distributive property for monomial and polynomial products, FOIL as distribution, area models, and how the degree of a product relates to its factors.",
+    },
+    {
+      id: "special-products",
+      number: "05",
+      title: "Special Products",
+      label: "Identities & patterns",
+      summary:
+        "Square of a sum, square of a difference, and difference of squares, derived by expansion, with visual algebra and pattern recognition.",
+    },
+    {
+      id: "division",
+      number: "06",
+      title: "Polynomial Division",
+      label: "Long & synthetic division",
+      summary:
+        "Polynomial long division, the division identity, synthetic division for x − c, remainder and degree conditions, and edge cases such as zero divisors.",
+    },
+    {
+      id: "factoring",
+      number: "07",
+      title: "Factoring Polynomials",
+      label: "Reversing multiplication",
+      summary:
+        "GCF, simple and non-monic trinomials, difference of squares, perfect-square trinomials, grouping, completeness over a stated number system, and checking by multiplication.",
+    },
+    {
+      id: "zeros-roots",
+      number: "08",
+      title: "Zeros, Roots & Theorems",
+      label: "Factor & Remainder Theorems",
+      summary:
+        "Zeros, roots, x-intercepts, multiplicity, factoring to solve P(x) = 0, and worked examples of the Factor Theorem and Remainder Theorem.",
+    },
+    {
+      id: "graphs",
+      number: "09",
+      title: "Graphs & End Behavior",
+      label: "Zeros, multiplicity & bounds",
+      summary:
+        "End-behavior patterns, leading coefficient and degree, x- and y-intercepts, crossing and touching by multiplicity, turning points, and the at-most bounds for degree n.",
+    },
+    {
+      id: "derive",
+      number: "10",
+      title: "Derive",
+      label: "Where the rules come from",
+      summary:
+        "Eight interactive derivations: term structure, combining like terms, distribution, special products, the division identity, reversing multiplication, the Factor Theorem, and roots on a graph.",
+    },
+    {
+      id: "experiment",
+      number: "11",
+      title: "The Polynomial Explorer",
+      label: "Centerpiece · 5 labs",
+      summary:
+        "The Polynomial Builder, Operations Workspace, Factoring Laboratory, Graph Explorer, and Division Workspace, all using real symbolic and numeric calculations.",
+    },
+    {
+      id: "test",
+      number: "12",
+      title: "Knowledge Check",
+      label: "25 questions",
+      summary:
+        "Twenty-five varied questions covering classification, degrees, operations, special products, factoring, division, zeros, both theorems, graphs, end behavior, and combined challenges.",
+    },
+    {
+      id: "reference",
+      number: "13",
+      title: "Formula Reference",
+      label: "Recap & formulas",
+      summary:
+        "The polynomial formula sheet with every required identity explained, symbols, worked examples, edge cases, lesson navigation, and your completion button.",
+    },
+  ],
+};
+
 export const LESSONS: LessonDefinition[] = [
   QUADRATICS_LESSON,
   EXPONENTS_LESSON,
@@ -756,6 +888,7 @@ export const LESSONS: LessonDefinition[] = [
   UNIT_CIRCLE_LESSON,
   DESCRIBING_DATA_LESSON,
   COUNTING_PROBABILITY_LESSON,
+  POLYNOMIALS_LESSON,
 ];
 
 export function getLesson(id: string): LessonDefinition | undefined {
@@ -797,7 +930,12 @@ export const SUBJECTS: Subject[] = [
         note: "Full lesson · 45 min",
       },
       { title: "Linear Equations & Inequalities", status: "upcoming" },
-      { title: "Polynomials", status: "upcoming" },
+      {
+        title: "Polynomials",
+        status: "available",
+        lessonId: "polynomials",
+        note: "Full lesson · 60 min",
+      },
       { title: "Functions & Transformations", status: "upcoming" },
     ],
   },
@@ -890,7 +1028,7 @@ export function getSubject(id: string): Subject | undefined {
 export const SUBJECT_IDS = ["algebra", "geometry", "trigonometry", "calculus", "probability-statistics", "linear-algebra"] as const;
 export type SubjectId = (typeof SUBJECT_IDS)[number];
 export const SUBJECT_LESSON_MAP: Record<SubjectId, string[]> = {
-  algebra: ["quadratics", "exponents-logarithms"],
+  algebra: ["quadratics", "exponents-logarithms", "polynomials"],
   geometry: ["angles-triangles"],
   trigonometry: ["right-triangles", "unit-circle"],
   calculus: [],

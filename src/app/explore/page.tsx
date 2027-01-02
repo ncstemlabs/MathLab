@@ -78,7 +78,10 @@ export default function ExplorePage() {
             derivations, four data visualizations, the Data Explorer, and dataset comparison.
             Counting &amp; Probability continues the subject with thirteen sections, nine concept
             topics, eight interactive derivations, the five-experiment Probability Lab, and a
-            twenty-one-question knowledge check.
+            twenty-one-question knowledge check. Polynomials continues Algebra with thirteen
+            sections: nine concept topics on classification, operations, special products,
+            division, factoring, zeros, and graphs; eight interactive derivations; the five-lab
+            Polynomial Explorer; and a twenty-five-question knowledge check.
           </p>
         </div>
         <FeaturedLessonCard compact />
@@ -116,6 +119,12 @@ export default function ExplorePage() {
           </Link>
           <Link href="/lessons/counting-probability" className="text-link">
             Open Counting &amp; Probability
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+          <Link href="/lessons/polynomials" className="text-link">
+            Open Polynomials
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
