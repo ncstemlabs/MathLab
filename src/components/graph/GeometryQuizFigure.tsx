@@ -11,6 +11,7 @@ import {
 import type { GeometryFigure } from "@/lib/quiz";
 import { TrigFigureView } from "@/components/graph/TrigQuizFigure";
 import { UnitCircleFigure } from "@/components/graph/UnitCircleFigure";
+import { CircleFigureView, isCircleFigure } from "@/components/graph/CircleQuizFigure";
 
 const W = 440;
 const H = 280;
@@ -370,6 +371,9 @@ export function GeometryFigureView({ figure }: { figure: GeometryFigure }) {
         className="uc-quiz-svg"
       />
     );
+  }
+  if (isCircleFigure(figure)) {
+    return <CircleFigureView figure={figure} />;
   }
   return <ExteriorAngleFigure {...figure} />;
 }

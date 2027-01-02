@@ -748,10 +748,143 @@ export const COUNTING_PROBABILITY_LESSON: LessonDefinition = {
   ],
 };
 
+export const CIRCLES_LESSON: LessonDefinition = {
+  id: "circles",
+  slug: "circles",
+  number: "10",
+  subjectId: "geometry",
+  subject: "Geometry",
+  title: "Circles",
+  shortTitle: "Circles",
+  description:
+    "Explore circles from every angle: circumference and area, arcs and sectors, inscribed angles, chords, tangents, and the equation of a circle.",
+  duration: "60 min",
+  difficulty: "High-school geometry",
+  level: "Core",
+  methodLabel: "Your thirteen-part interactive roadmap",
+  objectives: [
+    "Identify the major parts of a circle and explain how radius, diameter, chord, arc, secant, and tangent differ",
+    "Calculate circumference and area, and explain why C = 2πr = πd and A = πr²",
+    "Use central angles, minor and major arcs, and semicircles to find arc measures",
+    "Apply the Inscribed Angle Theorem, including angles on the same arc and angles in a semicircle",
+    "Use chord properties, perpendicular bisectors, and the right triangle relating chord, distance, and radius",
+    "Calculate arc lengths and sector areas in both degrees and radians with consistent units",
+    "Apply tangent properties: a tangent is perpendicular to the radius, and two tangents from an external point are equal",
+    "Write and interpret the equation of a circle, identify its centre and radius, and test whether a point lies on it",
+    "Experiment with the Circle Explorer and solve multi-step problems with immediate feedback",
+  ],
+  parts: [
+    {
+      id: "circle-parts",
+      number: "01",
+      title: "What Is a Circle?",
+      label: "Parts & vocabulary",
+      summary:
+        "The definition of a circle, then ten labelled parts: centre, radius, diameter, circumference, chord, arc, secant, tangent, sector, and semicircle.",
+    },
+    {
+      id: "circumference",
+      number: "02",
+      title: "Circumference",
+      label: "Distance around",
+      summary:
+        "Why C = 2πr = πd, what π means as the ratio C/d, worked examples, and common mistakes.",
+    },
+    {
+      id: "area",
+      number: "03",
+      title: "Area of a Circle",
+      label: "Sector rearrangement",
+      summary:
+        "Why A = πr², with an interactive sector-to-rectangle rearrangement, worked examples, and common mistakes.",
+    },
+    {
+      id: "central-angles",
+      number: "04",
+      title: "Central Angles & Arcs",
+      label: "Minor, major & semicircle",
+      summary:
+        "The vertex at the centre, how a minor arc matches its central angle, major arcs, semicircles, and an interactive angle explorer.",
+    },
+    {
+      id: "inscribed-angles",
+      number: "05",
+      title: "Inscribed Angles",
+      label: "Half the intercepted arc",
+      summary:
+        "The Inscribed Angle Theorem, angles on the same arc, angles in a semicircle, and visual reasoning for each relationship.",
+    },
+    {
+      id: "chords",
+      number: "06",
+      title: "Chords",
+      label: "Bisectors & distance",
+      summary:
+        "Equal chords, equal central angles, equal distance from the centre, the perpendicular bisector, and progressively harder examples.",
+    },
+    {
+      id: "sectors",
+      number: "07",
+      title: "Sectors & Arc Length",
+      label: "Degrees & radians",
+      summary:
+        "Arc length and sector area as fractions of the whole circle, in degrees and radians, with unit warnings and worked examples.",
+    },
+    {
+      id: "tangents",
+      number: "08",
+      title: "Tangents",
+      label: "Right angles & equal tangents",
+      summary:
+        "Points of tangency, the perpendicular radius, two equal tangent segments from an external point, and missing-angle and missing-length examples.",
+    },
+    {
+      id: "equations",
+      number: "09",
+      title: "Equation of a Circle",
+      label: "Coordinate plane",
+      summary:
+        "Standard equation (x − h)² + (y − k)² = r², identifying the centre and radius, writing equations, and testing points.",
+    },
+    {
+      id: "derive",
+      number: "10",
+      title: "Derive",
+      label: "Where the formulas come from",
+      summary:
+        "Six interactive derivations: circumference, area, arc length as a fraction, sector area as a fraction, the Inscribed Angle Theorem, and the circle equation from the Pythagorean theorem.",
+    },
+    {
+      id: "experiment",
+      number: "11",
+      title: "The Circle Explorer",
+      label: "Centerpiece · 6 labs",
+      summary:
+        "The Circle Workspace, Circumference and Area lab, Arc and Sector Explorer, Inscribed Angle Explorer, Chord and Tangent Explorer, and Equation Explorer, all using real calculations.",
+    },
+    {
+      id: "test",
+      number: "12",
+      title: "Knowledge Check",
+      label: "14 questions",
+      summary:
+        "Fourteen varied questions covering all nine Understand topics, diagrams, conceptual reasoning, and multi-step problems, with immediate feedback and retry.",
+    },
+    {
+      id: "reference",
+      number: "13",
+      title: "Formula Reference",
+      label: "Recap & formulas",
+      summary:
+        "The complete circle formula sheet with conditions, chord and tangent properties, worked examples, lesson navigation, and your completion button.",
+    },
+  ],
+};
+
 export const POLYNOMIALS_LESSON: LessonDefinition = {
   id: "polynomials",
   slug: "polynomials",
-  number: "10",
+  number: "11",
   subjectId: "algebra",
   subject: "Algebra",
   title: "Polynomials",
@@ -888,6 +1021,7 @@ export const LESSONS: LessonDefinition[] = [
   UNIT_CIRCLE_LESSON,
   DESCRIBING_DATA_LESSON,
   COUNTING_PROBABILITY_LESSON,
+  CIRCLES_LESSON,
   POLYNOMIALS_LESSON,
 ];
 
@@ -951,7 +1085,12 @@ export const SUBJECTS: Subject[] = [
         lessonId: "angles-triangles",
         note: "Full lesson · 45 min",
       },
-      { title: "Circles", status: "upcoming" },
+      {
+        title: "Circles",
+        status: "available",
+        lessonId: "circles",
+        note: "Full lesson · 60 min",
+      },
       { title: "Proof & Reasoning", status: "upcoming" },
     ],
   },
@@ -1029,7 +1168,7 @@ export const SUBJECT_IDS = ["algebra", "geometry", "trigonometry", "calculus", "
 export type SubjectId = (typeof SUBJECT_IDS)[number];
 export const SUBJECT_LESSON_MAP: Record<SubjectId, string[]> = {
   algebra: ["quadratics", "exponents-logarithms", "polynomials"],
-  geometry: ["angles-triangles"],
+  geometry: ["angles-triangles", "circles"],
   trigonometry: ["right-triangles", "unit-circle"],
   calculus: [],
   "probability-statistics": ["describing-data", "counting-probability"],

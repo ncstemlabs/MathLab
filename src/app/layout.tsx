@@ -9,6 +9,7 @@ import "./lesson05.css";
 import "./lesson07.css";
 import "./lesson08.css";
 import "./lesson10.css";
+import "./lesson10-circles.css";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 

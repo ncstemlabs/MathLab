@@ -8,9 +8,9 @@ export function SubjectLibrary({ showIntro = false }: { showIntro?: boolean }) {
         <p className="subject-library-note">
           Algebra, Geometry, Trigonometry, and Probability &amp; Statistics are open now: three
           Algebra lessons (Quadratics &amp; Parabolas, Exponents &amp; Logarithms, and Polynomials),
-          Angles &amp; Triangles, Right Triangles &amp; Trigonometric Ratios, The Unit Circle,
-          Describing Data, and Counting &amp; Probability. The other subjects show planned lessons
-          that are still in development. They are not available to open yet.
+          Angles &amp; Triangles, Circles, Right Triangles &amp; Trigonometric Ratios, The Unit
+          Circle, Describing Data, and Counting &amp; Probability. The other subjects show planned
+          lessons that are still in development. They are not available to open yet.
         </p>
       )}
       <div className="subject-grid">

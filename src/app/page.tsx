@@ -75,10 +75,10 @@ export default function HomePage() {
             <p className="eyebrow">Featured lesson</p>
             <h2 id="featured-heading" className="section-title">Begin with Quadratics &amp; Parabolas</h2>
             <p className="section-lead">
-              Eight complete lessons are open now. Begin with quadratics in four connected stages:
+              Nine complete lessons are open now. Begin with quadratics in four connected stages:
               understand the ideas, derive the formula, experiment in the lab, and test your
               knowledge, then continue to exponents, geometry, right-triangle trigonometry, the
-              unit circle, describing data, counting and probability, and polynomials.
+              unit circle, describing data, counting and probability, circles, and polynomials.
             </p>
           </div>
           <FeaturedLessonCard />
@@ -196,7 +196,26 @@ export default function HomePage() {
           </div>
           <div className="next-lesson-strip">
             <div className="next-lesson-copy">
-              <span className="pill pill-accent">Lesson 10 · Algebra</span>
+              <span className="pill pill-accent">Lesson 10 · Geometry</span>
+              <div>
+                <h3 className="next-lesson-title">Circles</h3>
+                <p className="next-lesson-text">
+                  Explore circumference, area, arcs and sectors, inscribed angles, chords,
+                  tangents, and the equation of a circle. Includes six interactive derivations
+                  and the six-lab Circle Explorer.
+                </p>
+              </div>
+            </div>
+            <Link href="/lessons/circles" className="button button-ghost">
+              Open Lesson 10
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+          </div>
+          <div className="next-lesson-strip">
+            <div className="next-lesson-copy">
+              <span className="pill pill-accent">Lesson 11 · Algebra</span>
               <div>
                 <h3 className="next-lesson-title">Polynomials</h3>
                 <p className="next-lesson-text">
@@ -207,7 +226,7 @@ export default function HomePage() {
               </div>
             </div>
             <Link href="/lessons/polynomials" className="button button-ghost">
-              Open Lesson 10
+              Open Lesson 11
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -224,7 +243,7 @@ export default function HomePage() {
             <p className="section-lead">
               MathLab grows one subject at a time. Algebra now has three complete lessons:
               Quadratics &amp; Parabolas, Exponents &amp; Logarithms, and Polynomials. Geometry
-              opens with Angles &amp; Triangles, Trigonometry continues with Right Triangles
+              offers Angles &amp; Triangles and Circles, Trigonometry continues with Right Triangles
               &amp; Trigonometric Ratios and The Unit Circle, and Probability &amp; Statistics opens
               with Describing Data and continues with Counting &amp; Probability; the other subjects
               show what is planned next.

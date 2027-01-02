@@ -1,0 +1,1232 @@
+/* ==========================================================================
+   Lesson 10: Circles
+   Scoped with .ci-* prefixes. Shared lesson, card, quiz, and reference styles
+   come from globals.css and lesson07/lesson10.css; nothing here overrides them.
+   ========================================================================== */
+
+.ci-section { gap: 26px; }
+.ci-section .part-block {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.ci-section .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.ci-eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ci-callout { align-items: flex-start; }
+.ci-callout .callout-text { line-height: 1.65; }
+
+/* --------------------------------------------------------------------------
+   Cards, notes, and shared building blocks
+   -------------------------------------------------------------------------- */
+
+.ci-formula-pair,
+.ci-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+.ci-two-col-wide {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: stretch;
+}
+.ci-two-col > * { min-width: 0; }
+
+.ci-formula-card,
+.ci-why-card,
+.ci-explore-card,
+.ci-example-block,
+.ci-example-card,
+.ci-reason-card,
+.ci-fact-card,
+.ci-prop-card {
+  min-width: 0;
+  border-radius: 20px;
+}
+.ci-example-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: 20px;
+}
+.ci-example-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ci-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ci-chord-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.ci-formula-card { gap: 10px; padding: 20px 22px; }
+.ci-formula-card .pill { align-self: flex-start; white-space: normal; line-height: 1.35; }
+.ci-formula-card-wide { width: 100%; }
+.ci-formula-display {
+  padding: 12px 10px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  min-width: 0;
+}
+.ci-formula-display .katex-display { margin: 0.15em 0; }
+.ci-formula-display .katex { font-size: 1.08em; }
+
+.ci-why-card { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px; }
+.ci-why-card .panel-title { font-size: 1rem; letter-spacing: -0.01em; }
+.ci-why-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ci-why-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  min-width: 0;
+  overflow-x: auto;
+}
+.ci-why-step .sd-small-note { flex: 1 1 auto; }
+.ci-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.ci-explore-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.ci-explore-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px 20px;
+}
+.ci-explore-head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.ci-explore-head .panel-title { font-size: 1.04rem; letter-spacing: -0.01em; }
+.ci-explore-lead { max-width: 78ch; }
+.ci-inline-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 1 240px;
+  min-width: 180px;
+  max-width: 100%;
+}
+.ci-inline-field-wide { flex: 0 1 340px; }
+.ci-ratio-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.ci-ratio-readout span {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.ci-equation-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  min-width: 0;
+}
+.ci-equation-banner .sd-small-note { max-width: 72ch; }
+.ci-center-note { margin: 0; }
+
+.ci-fact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ci-fact-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ci-fact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 17px 18px;
+  border-radius: 18px;
+}
+.ci-fact-card .pill { align-self: flex-start; white-space: normal; line-height: 1.35; }
+.ci-fact-card .panel-title { font-size: 0.96rem; }
+
+.ci-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--text-2);
+}
+.ci-list li { overflow-wrap: anywhere; }
+.ci-list strong { color: var(--text); }
+.ci-mini-equation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  min-width: 0;
+}
+.ci-mini-equation .katex-display { margin: 0.15em 0; }
+
+.ci-example-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.ci-example-block .panel-title { font-size: 1.02rem; letter-spacing: -0.01em; }
+.ci-example-block .table-scroll,
+.ci-ref-sheet .table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ci-table { font-size: 0.86rem; min-width: 500px; }
+.ci-table th,
+.ci-table td { vertical-align: middle; }
+.ci-table td { overflow-wrap: anywhere; }
+.ci-table .katex { font-size: 0.98em; }
+
+/* --------------------------------------------------------------------------
+   Buttons, inputs, sliders, chips
+   -------------------------------------------------------------------------- */
+
+.ci-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.ci-field-grow { flex: 1 1 150px; }
+.ci-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+}
+.ci-apply-button { flex: 0 0 auto; min-height: 42px; }
+.ci-field-error {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--danger);
+}
+.ci-range {
+  width: 100%;
+  min-width: 0;
+  margin: 2px 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.ci-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ci-toggle-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ci-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.ci-toggle:hover { border-color: var(--border-strong); color: var(--text); }
+.ci-toggle.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ci-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ci-toggle-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+.ci-toggle.is-on .ci-toggle-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft-strong);
+}
+.ci-small-button { padding: 8px 12px; font-size: 0.8rem; }
+
+.ci-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  max-width: 100%;
+}
+.ci-segmented-wide { display: flex; width: 100%; }
+.ci-segment {
+  flex: 1 1 auto;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.25;
+  padding: 8px 12px;
+  border-radius: 9px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.ci-segment:hover { color: var(--text); }
+.ci-segment.is-active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+.ci-segment:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* --------------------------------------------------------------------------
+   Dark diagram canvases and SVGs
+   -------------------------------------------------------------------------- */
+
+.ci-diagram-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 10px 12px;
+  border-radius: 18px;
+  overflow: hidden;
+  min-width: 0;
+}
+.ci-diagram-card-light {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.ci-diagram-card-light .dark-canvas { margin-top: 2px; }
+.ci-diagram-card > svg,
+.ci-diagram-card-light > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ci-diagram-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 2px 6px 2px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--canvas-text);
+}
+.ci-caption-term {
+  font-weight: 750;
+  color: #ffb547;
+  letter-spacing: 0.01em;
+}
+.ci-small-canvas { padding: 6px; overflow: hidden; }
+.ci-small-canvas svg { width: 100%; height: auto; display: block; }
+
+.ci-static-svg,
+.ci-basics-svg,
+.ci-center-svg,
+.ci-central-svg,
+.ci-inscribed-svg,
+.ci-arc-svg,
+.ci-area-svg,
+.ci-workspace-svg,
+.ci-measure-svg,
+.ci-circ-svg,
+.ci-chord-svg,
+.ci-tangent-svg,
+.ci-inscribed-lab-svg,
+.ci-equation-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: 100%;
+}
+.ci-chord-svg text,
+.ci-tangent-svg text {
+  font-size: 14px;
+}
+.ci-basics-svg [tabindex] { cursor: pointer; outline: none; }
+.ci-basics-svg [tabindex]:focus-visible { outline: 2px solid #7ea6ff; outline-offset: 2px; }
+.ci-inscribed-lab-svg { touch-action: pan-y; user-select: none; }
+.ci-tangent-svg { touch-action: pan-y; user-select: none; }
+.ci-inscribed-lab-svg.is-dragging,
+.ci-tangent-svg.is-dragging { touch-action: none; }
+.ci-drag-handle { cursor: grab; touch-action: none; outline: none; }
+.ci-drag-handle:active { cursor: grabbing; }
+.ci-drag-handle:focus-visible { outline: none; }
+.ci-drag-handle:focus-visible circle:nth-of-type(2) {
+  stroke: #7ea6ff;
+  stroke-width: 3;
+}
+
+/* --------------------------------------------------------------------------
+   Understand 01 — Parts of a circle
+   -------------------------------------------------------------------------- */
+
+.ci-basics-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  gap: 16px;
+  align-items: start;
+}
+.ci-parts-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ci-parts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ci-part-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  min-width: 0;
+}
+.ci-part-button:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.ci-part-button.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.ci-part-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ci-part-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.ci-part-button.is-active .ci-part-mark { background: var(--accent); color: var(--on-accent); }
+.ci-part-card { gap: 8px; padding: 16px 18px; }
+.ci-part-card .pill { align-self: flex-start; }
+.ci-part-definition {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  font-weight: 550;
+  color: var(--text);
+}
+
+/* --------------------------------------------------------------------------
+   Understand 04–05 — Angles and arcs
+   -------------------------------------------------------------------------- */
+
+.ci-central-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ci-readout-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.ci-readout-strip > div {
+  flex: 1 1 118px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.ci-readout-strip > div > span {
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.ci-readout-strip > div > strong {
+  font-size: 0.92rem;
+  font-weight: 750;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.ci-readout-strip-3 > div { flex-basis: 130px; }
+.ci-readout-strip-vertical {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.ci-readout-strip-vertical > div { flex: initial; }
+
+/* --------------------------------------------------------------------------
+   Understand 02–03 — Area rearrangement
+   -------------------------------------------------------------------------- */
+
+.ci-area-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.ci-area-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 20px;
+}
+.ci-area-head > div:first-child { flex: 1 1 200px; min-width: 0; }
+.ci-area-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+}
+.ci-slider-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 170px;
+}
+.ci-area-canvas { padding: 10px; overflow: hidden; }
+.ci-morph-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.ci-morph-row label { flex: 0 0 auto; min-width: 86px; }
+.ci-morph-row input[type="range"] { flex: 1 1 220px; }
+.ci-area-readout {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.ci-readout-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.ci-readout-cell strong {
+  font-size: 0.98rem;
+  font-weight: 750;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.ci-readout-label {
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.ci-area-reasoning {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+.ci-reason-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px 14px 14px;
+  border-radius: 16px;
+}
+.ci-reason-card .panel-title { font-size: 0.92rem; }
+.ci-reason-step {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.7rem;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+.ci-area-conclusion {
+  margin-top: 4px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-soft-strong);
+  text-align: center;
+  overflow-x: auto;
+  min-width: 0;
+}
+.ci-area-conclusion .katex-display { margin: 0.2em 0; }
+
+/* --------------------------------------------------------------------------
+   Understand 09 — Point tester
+   -------------------------------------------------------------------------- */
+
+.ci-point-tester {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+.ci-point-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ci-point-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+.ci-point-fields .ci-field { flex: 1 1 110px; }
+.ci-point-presets { flex-basis: 100%; }
+.ci-point-result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  min-width: 0;
+}
+.ci-point-result.is-on { border-color: rgba(12, 122, 85, 0.38); background: var(--success-soft); }
+.ci-point-result.is-inside { border-color: var(--border-strong); }
+.ci-point-result.is-outside { border-color: rgba(179, 50, 69, 0.32); background: var(--danger-soft); }
+.ci-point-result.is-error { border-color: var(--danger); background: var(--danger-soft); }
+.ci-point-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 10px;
+}
+.ci-point-result-head strong { font-size: 1rem; font-weight: 750; }
+.ci-point-coord { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.ci-point-calc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-2);
+  overflow-x: auto;
+  min-width: 0;
+}
+.ci-point-calc .katex { font-size: 0.96em; }
+
+/* --------------------------------------------------------------------------
+   Derive section
+   -------------------------------------------------------------------------- */
+
+.ci-derive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ci-derive-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 24px;
+  min-width: 0;
+}
+.ci-derive-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+.ci-derive-head > div { min-width: 0; }
+.ci-derive-head .panel-title { font-size: 1.08rem; letter-spacing: -0.015em; }
+.ci-derive-num {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.ci-derive-visual { min-width: 0; }
+.ci-derive-step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.ci-derive-step-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.ci-derive-dots { display: flex; align-items: center; gap: 6px; }
+.ci-derive-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+.ci-derive-dot.is-done { background: var(--accent-soft-strong); }
+.ci-derive-dot.is-active { width: 20px; border-radius: 999px; background: var(--accent); }
+.ci-derive-step-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.ci-derive-step-body { font-size: 0.92rem; line-height: 1.66; color: var(--text-2); }
+.ci-derive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+.ci-formula-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-soft-strong);
+  overflow-x: auto;
+  min-width: 0;
+}
+.ci-formula-reveal .katex-display { margin: 0.2em 0; }
+.ci-formula-reveal .sd-small-note { max-width: 78ch; }
+.ci-derive-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ci-derive-canvas { padding: 10px; overflow: hidden; min-width: 0; }
+.ci-derive-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.ci-derive-controls .ci-inline-field { flex: 1 1 190px; min-width: 160px; }
+.ci-derive-controls-2 .ci-inline-field { flex-basis: 220px; }
+.ci-derive-grid-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  align-items: end;
+}
+.ci-derive-grid-controls .ci-inline-field {
+  flex: initial;
+  min-width: 0;
+  width: 100%;
+}
+.ci-derive-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.75fr);
+  gap: 14px;
+  align-items: stretch;
+  min-width: 0;
+}
+.ci-derive-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ci-derive-tip {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+}
+
+/* --------------------------------------------------------------------------
+   Experiment — shared labs
+   -------------------------------------------------------------------------- */
+
+.ci-labs {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.ci-lab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ci-lab-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  scroll-margin-top: 92px;
+}
+.ci-experiment-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+.ci-experiment-head > div { min-width: 0; }
+.ci-experiment-head .block-title { margin: 2px 0 6px; }
+.ci-lab-block-lead { max-width: 82ch; margin: 0; }
+.ci-lab-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 10px 0 0;
+}
+.ci-lab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.ci-lab-lead {
+  margin: 0;
+  max-width: 82ch;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--text-2);
+}
+.ci-lab-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+.ci-lab-canvas {
+  padding: 10px 10px 9px;
+  border-radius: 18px;
+  overflow: hidden;
+  min-width: 0;
+}
+.ci-lab-canvas > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.ci-lab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ci-lab-panel-wide { display: flex; flex-direction: column; gap: 12px; }
+.ci-control-card,
+.ci-measure-card,
+.ci-equation-live {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  min-width: 0;
+}
+.ci-control-card .panel-title,
+.ci-measure-card .panel-title,
+.ci-equation-live .panel-title { font-size: 0.98rem; letter-spacing: -0.01em; }
+.ci-measure-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.ci-measure-row:last-of-type { border-bottom: 0; }
+.ci-measure-row > span { min-width: 0; }
+.ci-measure-row strong {
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.ci-relation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-2);
+  overflow-x: auto;
+  min-width: 0;
+}
+.ci-relation .katex-display { margin: 0.1em 0; }
+.ci-formula-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  min-width: 0;
+}
+.ci-formula-sub .katex-display { margin: 0.15em 0; }
+.ci-formula-sub .katex { font-size: 0.96em; }
+.ci-formula-sub-strong {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft-strong);
+  font-size: 0.94rem;
+}
+.ci-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+.ci-stat-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ci-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+.ci-stat-label {
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.ci-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ci-stat-value-sm { font-size: 1.02rem; }
+.ci-stat-sub {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.ci-canvas-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 9px 6px 3px;
+  font-size: 0.74rem;
+  color: var(--canvas-muted);
+}
+.ci-canvas-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ci-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ci-equation-live { gap: 10px; }
+.ci-equation-live > .pill { align-self: flex-start; }
+.ci-equation-live-math {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  min-width: 0;
+}
+.ci-equation-live-math .katex-display { margin: 0.15em 0; }
+.ci-general-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 0.86rem;
+  color: var(--text-2);
+  overflow-x: auto;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Formula reference extras
+   -------------------------------------------------------------------------- */
+
+.ci-ref-table { min-width: 680px; }
+.ci-ref-concept {
+  font-weight: 700;
+  color: var(--text);
+  min-width: 150px;
+  white-space: normal;
+}
+.ci-ref-formula { min-width: 170px; overflow-x: auto; }
+.ci-ref-formula .katex { font-size: 1.02em; }
+.ci-ref-when { color: var(--text-2); min-width: 230px; }
+.ci-progression {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ci-prop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ci-prop-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: 18px;
+}
+.ci-prop-card .panel-title { font-size: 0.95rem; letter-spacing: -0.01em; }
+.ci-prop-formula {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1060px) {
+  .ci-lab-layout { grid-template-columns: minmax(0, 1fr); }
+  .ci-basics-layout { grid-template-columns: minmax(0, 1fr); }
+  .ci-two-col-wide { grid-template-columns: minmax(0, 1fr); }
+  .ci-point-tester { grid-template-columns: minmax(0, 1fr); }
+  .ci-derive-split { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .ci-fact-grid,
+  .ci-fact-grid-3 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .ci-why-steps { grid-template-columns: minmax(0, 1fr); }
+  .ci-area-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ci-area-reasoning { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ci-stat-grid,
+  .ci-stat-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .ci-section { gap: 20px; }
+  .ci-section .part-block { gap: 14px; }
+  .ci-formula-pair,
+  .ci-two-col { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ci-explore-card,
+  .ci-example-block,
+  .ci-derive-card { padding: 16px 14px; border-radius: 18px; }
+  .ci-formula-card,
+  .ci-why-card { padding: 16px 14px; border-radius: 16px; }
+  .ci-fact-card { padding: 15px 15px; }
+  .ci-prop-grid { grid-template-columns: minmax(0, 1fr); }
+  .ci-progression { gap: 10px; }
+  .ci-control-card,
+  .ci-measure-card,
+  .ci-equation-live { padding: 14px 14px; border-radius: 16px; }
+  .ci-derive-controls { padding: 11px 12px; }
+  .ci-area-demo { padding: 14px 12px; border-radius: 16px; }
+  .ci-point-tester { padding: 14px 12px; border-radius: 16px; }
+  .ci-equation-live { padding: 14px; }
+  .ci-readout-strip > div { flex-basis: 104px; }
+  .ci-ref-table { min-width: 600px; }
+  .ci-lab-nav .sd-chip { font-size: 0.78rem; padding: 6px 10px; }
+}
+
+@media (max-width: 560px) {
+  .ci-basics-layout { gap: 12px; }
+  .ci-parts-grid { gap: 6px; }
+  .ci-part-button { padding: 8px 8px; font-size: 0.8rem; }
+  .ci-part-mark { width: 23px; height: 23px; font-size: 0.62rem; }
+  .ci-readout-strip > div { flex: 1 1 calc(50% - 8px); }
+  .ci-readout-strip-vertical { grid-template-columns: minmax(0, 1fr); }
+  .ci-derive-grid-controls { grid-template-columns: minmax(0, 1fr); }
+  .ci-derive-head { gap: 10px; }
+  .ci-derive-num { width: 32px; height: 32px; border-radius: 10px; font-size: 0.86rem; }
+  .ci-derive-step { padding: 14px 12px; }
+  .ci-derive-actions { gap: 8px; }
+  .ci-experiment-head { gap: 10px; }
+  .ci-stat-card { padding: 12px 12px; border-radius: 14px; }
+  .ci-stat-value { font-size: 1.12rem; }
+  .ci-stat-value-sm { font-size: 0.92rem; }
+  .ci-area-readout { gap: 8px; }
+  .ci-readout-cell { padding: 10px 10px; }
+  .ci-area-reasoning { gap: 8px; }
+  .ci-segmented-wide { flex-direction: column; }
+  .ci-segmented-wide .ci-segment { width: 100%; }
+  .ci-preset-row .sd-chip { font-size: 0.78rem; padding: 6px 10px; }
+  .ci-inline-field,
+  .ci-inline-field-wide { flex: 1 1 100%; min-width: 0; width: 100%; }
+  .ci-lab-lead { font-size: 0.9rem; }
+  .ci-formula-display { padding: 10px 6px; }
+  .ci-equation-banner { padding: 10px 10px; }
+}
+
+@media (max-width: 380px) {
+  .ci-stat-grid,
+  .ci-stat-grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .ci-area-readout { grid-template-columns: minmax(0, 1fr); }
+  .ci-area-reasoning { grid-template-columns: minmax(0, 1fr); }
+  .ci-parts-grid { grid-template-columns: minmax(0, 1fr); }
+}

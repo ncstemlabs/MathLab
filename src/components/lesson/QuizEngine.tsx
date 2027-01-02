@@ -46,6 +46,8 @@ export interface QuizEngineProps {
   startBullets: string[];
   reviewPartId: SectionId;
   reviewPartLabel: string;
+  /** When true, a wrong answer can be cleared and tried again immediately. */
+  allowQuestionRetry?: boolean;
   resultMessages?: QuizResultMessages;
   onContinue?: () => void;
   continueLabel?: string;
@@ -100,6 +102,7 @@ export function QuizEngine({
   startBullets,
   reviewPartId,
   reviewPartLabel,
+  allowQuestionRetry = false,
   resultMessages,
   onContinue,
   continueLabel,
@@ -224,6 +227,17 @@ export function QuizEngine({
       ...prev,
       [question.id]: { given: typed.trim().replace(",", "."), correct },
     }));
+  };
+
+  const retryQuestion = () => {
+    if (!question || !submitted) return;
+    setAnswers((prev) => {
+      const next = { ...prev };
+      delete next[question.id];
+      return next;
+    });
+    resetInput();
+    requestAnimationFrame(() => promptRef.current?.focus({ preventScroll: true }));
   };
 
   const goNext = () => {
@@ -516,6 +530,16 @@ export function QuizEngine({
                     {index === total - 1 ? "See results" : "Next question"}
                     <ArrowRight />
                   </button>
+                  {allowQuestionRetry && !record.correct && (
+                    <button
+                      type="button"
+                      className="button button-ghost button-lg"
+                      onClick={retryQuestion}
+                      data-testid="retry-question"
+                    >
+                      Try this question again
+                    </button>
+                  )}
                 </div>
               </div>
             )}

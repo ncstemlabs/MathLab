@@ -62,6 +62,16 @@ import { ProbabilityDeriveSection } from "@/components/lesson/probability/Derive
 import { ProbabilityExperimentSection } from "@/components/lesson/probability/ExperimentSection";
 import { ProbabilityQuizSection } from "@/components/lesson/probability/ProbabilityQuizSection";
 import { ProbabilityReferenceSection } from "@/components/lesson/probability/ProbabilityReferenceSection";
+import { CircleBasicsSection } from "@/components/lesson/circles/UnderstandParts";
+import { AreaSection, CircumferenceSection } from "@/components/lesson/circles/UnderstandMeasure";
+import { CentralAnglesSection, InscribedAnglesSection } from "@/components/lesson/circles/UnderstandAngles";
+import { ChordsSection, TangentsSection } from "@/components/lesson/circles/UnderstandChordsTangents";
+import { SectorsSection } from "@/components/lesson/circles/UnderstandSectors";
+import { EquationsSection as CircleEquationsSection } from "@/components/lesson/circles/UnderstandEquations";
+import { CirclesDeriveSection } from "@/components/lesson/circles/DeriveSection";
+import { CirclesExperimentSection } from "@/components/lesson/circles/ExperimentSection";
+import { CircleQuizSection } from "@/components/lesson/circles/CircleQuizSection";
+import { CircleReferenceSection } from "@/components/lesson/circles/CircleReferenceSection";
 import { PolynomialDeriveSection } from "@/components/lesson/polynomials/DeriveSection";
 import { PolynomialExperimentSection } from "@/components/lesson/polynomials/ExperimentSection";
 import { PolynomialQuizSection } from "@/components/lesson/polynomials/PolynomialQuizSection";
@@ -71,6 +81,7 @@ import { DivisionSection, FactoringSection } from "@/components/lesson/polynomia
 import { AddSubtractSection, MultiplySection, SpecialProductsSection } from "@/components/lesson/polynomials/UnderstandOperations";
 import { GraphsSection, ZerosRootsSection } from "@/components/lesson/polynomials/UnderstandRootsGraphs";
 import {
+  CIRCLES_LESSON,
   COUNTING_PROBABILITY_LESSON,
   DESCRIBING_DATA_LESSON,
   POLYNOMIALS_LESSON,
@@ -210,6 +221,7 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
   const isDescribingData = lesson.id === DESCRIBING_DATA_LESSON.id;
   const isCountingProbability = lesson.id === COUNTING_PROBABILITY_LESSON.id;
   const isPolynomials = lesson.id === POLYNOMIALS_LESSON.id;
+  const isCircles = lesson.id === CIRCLES_LESSON.id;
   const activePart = partIndex >= 0 ? lesson.parts[partIndex] : null;
   const showExponentFooter =
     isExponents &&
@@ -274,6 +286,22 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
       "factoring",
       "zeros-roots",
       "graphs",
+      "derive",
+      "experiment",
+    ].includes(activePart.id);
+  const showCircleFooter =
+    isCircles &&
+    activePart !== null &&
+    [
+      "circle-parts",
+      "circumference",
+      "area",
+      "central-angles",
+      "inscribed-angles",
+      "chords",
+      "sectors",
+      "tangents",
+      "equations",
       "derive",
       "experiment",
     ].includes(activePart.id);
@@ -820,6 +848,60 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
                 )}
 
                 {showPolynomialFooter && activePart && nextPart && (
+                  <div className="lesson-part-footer">
+                    {prevPart ? (
+                      <button type="button" className="button button-ghost" onClick={() => goTo(prevPart.id)}>
+                        <ArrowLeft />
+                        Previous: {prevPart.title}
+                      </button>
+                    ) : (
+                      <span className="footer-hint">Section {activePart.number} of {String(totalParts).padStart(2, "0")}</span>
+                    )}
+                    <button
+                      type="button"
+                      className="button button-primary button-lg"
+                      onClick={() => completeAndGo(activePart.id, nextPart.id)}
+                    >
+                      {progress.sections[activePart.id] ? "Continue to " : "Complete & continue to "}
+                      {nextPart.title}
+                      <ArrowRight />
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+
+            {isCircles && (
+              <>
+                {view === "circle-parts" && <CircleBasicsSection />}
+                {view === "circumference" && <CircumferenceSection />}
+                {view === "area" && <AreaSection />}
+                {view === "central-angles" && <CentralAnglesSection />}
+                {view === "inscribed-angles" && <InscribedAnglesSection />}
+                {view === "chords" && <ChordsSection />}
+                {view === "sectors" && <SectorsSection />}
+                {view === "tangents" && <TangentsSection />}
+                {view === "equations" && <CircleEquationsSection />}
+                {view === "derive" && <CirclesDeriveSection />}
+                {view === "experiment" && <CirclesExperimentSection />}
+                {view === "test" && (
+                  <CircleQuizSection
+                    lessonId={lesson.id}
+                    onGoToPart={(part) => goTo(part)}
+                    onOverview={() => goTo("overview")}
+                    onContinue={() => goTo("reference")}
+                  />
+                )}
+                {view === "reference" && (
+                  <CircleReferenceSection
+                    parts={lesson.parts}
+                    progress={progress}
+                    onGoToPart={(part) => goTo(part)}
+                    onComplete={() => markSectionComplete(lesson.id, "reference")}
+                  />
+                )}
+
+                {showCircleFooter && activePart && nextPart && (
                   <div className="lesson-part-footer">
                     {prevPart ? (
                       <button type="button" className="button button-ghost" onClick={() => goTo(prevPart.id)}>

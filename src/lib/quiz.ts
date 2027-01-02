@@ -47,6 +47,31 @@ export type GeometryFigure =
       arcLabel?: string | null;
       showQuadrants?: boolean;
       ariaLabel?: string;
+    }
+  | {
+      kind: "circle-inscribed";
+      arcDegrees?: number | null;
+      angleDegrees?: number | null;
+      unknown: "arc" | "angle";
+      ariaLabel?: string;
+    }
+  | {
+      kind: "circle-chord";
+      radius: number;
+      chord: number;
+      ariaLabel?: string;
+    }
+  | {
+      kind: "circle-tangent";
+      radius: number;
+      externalDistance: number;
+      ariaLabel?: string;
+    }
+  | {
+      kind: "circle-equation";
+      center: [number, number];
+      radius: number;
+      ariaLabel?: string;
     };
 
 import type { DataFigure } from "./stats";
