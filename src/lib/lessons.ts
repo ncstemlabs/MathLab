@@ -614,6 +614,140 @@ export const DESCRIBING_DATA_LESSON: LessonDefinition = {
   ],
 };
 
+export const COUNTING_PROBABILITY_LESSON: LessonDefinition = {
+  id: "counting-probability",
+  slug: "counting-probability",
+  number: "08",
+  subjectId: "probability-statistics",
+  subject: "Probability & Statistics",
+  title: "Counting & Probability",
+  shortTitle: "Counting & Probability",
+  description:
+    "Count outcomes systematically and reason about uncertainty: basic probability, factorials, permutations, combinations, complements, unions, conditional probability, independence, and an interactive Probability Lab.",
+  duration: "65 min",
+  difficulty: "Beginner → Intermediate",
+  level: "Core",
+  methodLabel: "Your thirteen-section roadmap",
+  objectives: [
+    "Describe experiments, outcomes, sample spaces, events, and equally likely outcomes",
+    "Apply the Fundamental Counting Principle to independent and dependent choices",
+    "Evaluate factorials, permutations, and combinations, including edge cases",
+    "Use the complement rule and the addition rule with unions and intersections",
+    "Identify mutually exclusive events and compute probabilities with Venn diagrams",
+    "Compute conditional probabilities and explain why P(B) must be greater than zero",
+    "Distinguish independent and dependent events and use the multiplication rules",
+    "Derive each probability formula from counting and restricted sample spaces",
+    "Investigate randomness with a coin flipper, dice laboratory, counting explorer, tree builder, and conditional explorer",
+    "Interpret and validate probability trees and combined outcomes",
+  ],
+  parts: [
+    {
+      id: "probability-basics",
+      number: "01",
+      title: "What Is Probability?",
+      label: "Experiments & events",
+      summary:
+        "Experiments, outcomes, sample spaces, events, favorable and equally likely outcomes, the basic probability formula, the 0-to-1 scale, and fractions, decimals, and percentages.",
+    },
+    {
+      id: "counting-outcomes",
+      number: "02",
+      title: "Counting Outcomes",
+      label: "FCP & systematic counting",
+      summary:
+        "Systematic listing, organized tables, tree diagrams, the Fundamental Counting Principle, and the difference between independent and dependent choices.",
+    },
+    {
+      id: "factorials",
+      number: "03",
+      title: "Factorials",
+      label: "n! & 0! = 1",
+      summary:
+        "Factorial notation, why factorials count arrangements, why 0! = 1, and worked factorial examples.",
+    },
+    {
+      id: "permutations",
+      number: "04",
+      title: "Permutations",
+      label: "Order matters",
+      summary:
+        "Permutations as ordered arrangements, the formula P(n,r) = n!/(n − r)!, the meaning of n and r, worked examples, and edge cases.",
+    },
+    {
+      id: "combinations",
+      number: "05",
+      title: "Combinations",
+      label: "Order does not matter",
+      summary:
+        "Combinations as unordered selections, the formula C(n,r) = n!/[r!(n − r)!], why each group is counted r! times, and side-by-side recognition examples.",
+    },
+    {
+      id: "complements",
+      number: "06",
+      title: "Complementary Events",
+      label: "Not A & at least one",
+      summary:
+        "The complement rule P(Aᶜ) = 1 − P(A), why it works, practical examples, and using complements for “at least one” events.",
+    },
+    {
+      id: "unions-intersections",
+      number: "07",
+      title: "Unions and Intersections",
+      label: "Addition rule & Venn diagrams",
+      summary:
+        "Intersections, unions, the addition rule, why the overlap is subtracted, mutually exclusive events, and Venn diagram examples.",
+    },
+    {
+      id: "conditional",
+      number: "08",
+      title: "Conditional Probability",
+      label: "Given information & restricted space",
+      summary:
+        "Conditional probability as a restricted sample space, the formula P(A | B) = P(A ∩ B)/P(B), worked cards and survey examples, and the requirement P(B) > 0.",
+    },
+    {
+      id: "independence",
+      number: "09",
+      title: "Independent and Dependent Events",
+      label: "Multiplication rules",
+      summary:
+        "Independent and dependent events, the multiplication rules, repeated tosses, with and without replacement, and how independence differs from mutually exclusive events.",
+    },
+    {
+      id: "derive",
+      number: "10",
+      title: "Derive",
+      label: "Where formulas come from",
+      summary:
+        "Eight interactive derivations building the basic formula, FCP, factorials, permutation and combination formulas, complement rule, addition rule, and conditional probability from first ideas.",
+    },
+    {
+      id: "experiment",
+      number: "11",
+      title: "The Probability Lab",
+      label: "Centerpiece · 5 labs",
+      summary:
+        "The Coin Flipper, Dice Laboratory, Counting Explorer, Probability Tree Builder, and Conditional Probability Explorer, all using real calculations and actual simulated outcomes.",
+    },
+    {
+      id: "test",
+      number: "12",
+      title: "Knowledge Check",
+      label: "21 questions",
+      summary:
+        "Twenty-one varied questions covering basic probability, counting, permutations, combinations, conditional probability, independence, trees, conceptual reasoning, and combined-concept challenges.",
+    },
+    {
+      id: "reference",
+      number: "13",
+      title: "Formula Reference",
+      label: "Recap & formulas",
+      summary:
+        "A complete accessible formula sheet with every variable and notation explained, edge cases, worked examples, lesson navigation, and your completion button.",
+    },
+  ],
+};
+
 export const LESSONS: LessonDefinition[] = [
   QUADRATICS_LESSON,
   EXPONENTS_LESSON,
@@ -621,6 +755,7 @@ export const LESSONS: LessonDefinition[] = [
   TRIG_LESSON,
   UNIT_CIRCLE_LESSON,
   DESCRIBING_DATA_LESSON,
+  COUNTING_PROBABILITY_LESSON,
 ];
 
 export function getLesson(id: string): LessonDefinition | undefined {
@@ -726,7 +861,12 @@ export const SUBJECTS: Subject[] = [
         lessonId: "describing-data",
         note: "Full lesson · 55 min",
       },
-      { title: "Counting & Probability", status: "upcoming" },
+      {
+        title: "Counting & Probability",
+        status: "available",
+        lessonId: "counting-probability",
+        note: "Full lesson · 65 min",
+      },
       { title: "Distributions", status: "upcoming" },
     ],
   },
@@ -754,6 +894,6 @@ export const SUBJECT_LESSON_MAP: Record<SubjectId, string[]> = {
   geometry: ["angles-triangles"],
   trigonometry: ["right-triangles", "unit-circle"],
   calculus: [],
-  "probability-statistics": ["describing-data"],
+  "probability-statistics": ["describing-data", "counting-probability"],
   "linear-algebra": [],
 };

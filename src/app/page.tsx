@@ -75,10 +75,10 @@ export default function HomePage() {
             <p className="eyebrow">Featured lesson</p>
             <h2 id="featured-heading" className="section-title">Begin with Quadratics &amp; Parabolas</h2>
             <p className="section-lead">
-              Six complete lessons are open now. Begin with quadratics in four connected stages:
+              Seven complete lessons are open now. Begin with quadratics in four connected stages:
               understand the ideas, derive the formula, experiment in the lab, and test your
               knowledge, then continue to exponents, geometry, right-triangle trigonometry, the
-              unit circle, and describing data.
+              unit circle, describing data, and counting and probability.
             </p>
           </div>
           <FeaturedLessonCard />
@@ -175,6 +175,25 @@ export default function HomePage() {
               </svg>
             </Link>
           </div>
+          <div className="next-lesson-strip">
+            <div className="next-lesson-copy">
+              <span className="pill pill-accent">Lesson 08 · Probability &amp; Statistics</span>
+              <div>
+                <h3 className="next-lesson-title">Counting &amp; Probability</h3>
+                <p className="next-lesson-text">
+                  Count outcomes systematically and reason about uncertainty. Explore factorials,
+                  permutations, combinations, conditional probability, and independence, then run
+                  real simulations in the five-part Probability Lab.
+                </p>
+              </div>
+            </div>
+            <Link href="/lessons/counting-probability" className="button button-ghost">
+              Open Lesson 08
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -187,7 +206,8 @@ export default function HomePage() {
               MathLab grows one subject at a time. Algebra now has two complete lessons, Geometry
               opens with Angles &amp; Triangles, Trigonometry continues with Right Triangles
               &amp; Trigonometric Ratios and The Unit Circle, and Probability &amp; Statistics opens
-              with Describing Data; the other subjects show what is planned next.
+              with Describing Data and continues with Counting &amp; Probability; the other subjects
+              show what is planned next.
             </p>
           </div>
           <SubjectLibrary />

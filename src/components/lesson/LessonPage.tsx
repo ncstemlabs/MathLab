@@ -54,7 +54,16 @@ import { OutliersSection } from "@/components/lesson/stats/OutliersSection";
 import { ShapeSection } from "@/components/lesson/stats/ShapeSection";
 import { SpreadSection } from "@/components/lesson/stats/SpreadSection";
 import { VarianceSection } from "@/components/lesson/stats/VarianceSection";
+import { CombinationsSection } from "@/components/lesson/probability/UnderstandCounting";
+import { ComplementsSection, ConditionalProbabilitySection, IndependenceSection, UnionsIntersectionsSection } from "@/components/lesson/probability/UnderstandEvents";
+import { FactorialsSection, PermutationsSection } from "@/components/lesson/probability/UnderstandCounting";
+import { CountingOutcomesSection, ProbabilityBasicsSection } from "@/components/lesson/probability/UnderstandBasics";
+import { ProbabilityDeriveSection } from "@/components/lesson/probability/DeriveSection";
+import { ProbabilityExperimentSection } from "@/components/lesson/probability/ExperimentSection";
+import { ProbabilityQuizSection } from "@/components/lesson/probability/ProbabilityQuizSection";
+import { ProbabilityReferenceSection } from "@/components/lesson/probability/ProbabilityReferenceSection";
 import {
+  COUNTING_PROBABILITY_LESSON,
   DESCRIBING_DATA_LESSON,
   EXPONENTS_LESSON,
   GEOMETRY_LESSON,
@@ -190,6 +199,7 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
   const isTrig = lesson.id === TRIG_LESSON.id;
   const isUnitCircle = lesson.id === UNIT_CIRCLE_LESSON.id;
   const isDescribingData = lesson.id === DESCRIBING_DATA_LESSON.id;
+  const isCountingProbability = lesson.id === COUNTING_PROBABILITY_LESSON.id;
   const activePart = partIndex >= 0 ? lesson.parts[partIndex] : null;
   const showExponentFooter =
     isExponents &&
@@ -224,6 +234,22 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
       "special-angles",
       "reference-coterminal",
       "lab",
+    ].includes(activePart.id);
+  const showCountingProbabilityFooter =
+    isCountingProbability &&
+    activePart !== null &&
+    [
+      "probability-basics",
+      "counting-outcomes",
+      "factorials",
+      "permutations",
+      "combinations",
+      "complements",
+      "unions-intersections",
+      "conditional",
+      "independence",
+      "derive",
+      "experiment",
     ].includes(activePart.id);
   const showDescribingDataFooter =
     isDescribingData &&
@@ -660,6 +686,60 @@ function LessonShell({ lesson }: { lesson: NonNullable<ReturnType<typeof getLess
                 )}
 
                 {showUnitCircleFooter && activePart && nextPart && (
+                  <div className="lesson-part-footer">
+                    {prevPart ? (
+                      <button type="button" className="button button-ghost" onClick={() => goTo(prevPart.id)}>
+                        <ArrowLeft />
+                        Previous: {prevPart.title}
+                      </button>
+                    ) : (
+                      <span className="footer-hint">Section {activePart.number} of {String(totalParts).padStart(2, "0")}</span>
+                    )}
+                    <button
+                      type="button"
+                      className="button button-primary button-lg"
+                      onClick={() => completeAndGo(activePart.id, nextPart.id)}
+                    >
+                      {progress.sections[activePart.id] ? "Continue to " : "Complete & continue to "}
+                      {nextPart.title}
+                      <ArrowRight />
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+
+            {isCountingProbability && (
+              <>
+                {view === "probability-basics" && <ProbabilityBasicsSection />}
+                {view === "counting-outcomes" && <CountingOutcomesSection />}
+                {view === "factorials" && <FactorialsSection />}
+                {view === "permutations" && <PermutationsSection />}
+                {view === "combinations" && <CombinationsSection />}
+                {view === "complements" && <ComplementsSection />}
+                {view === "unions-intersections" && <UnionsIntersectionsSection />}
+                {view === "conditional" && <ConditionalProbabilitySection />}
+                {view === "independence" && <IndependenceSection />}
+                {view === "derive" && <ProbabilityDeriveSection />}
+                {view === "experiment" && <ProbabilityExperimentSection />}
+                {view === "test" && (
+                  <ProbabilityQuizSection
+                    lessonId={lesson.id}
+                    onGoToPart={(part) => goTo(part)}
+                    onOverview={() => goTo("overview")}
+                    onContinue={() => goTo("reference")}
+                  />
+                )}
+                {view === "reference" && (
+                  <ProbabilityReferenceSection
+                    parts={lesson.parts}
+                    progress={progress}
+                    onGoToPart={(part) => goTo(part)}
+                    onComplete={() => markSectionComplete(lesson.id, "reference")}
+                  />
+                )}
+
+                {showCountingProbabilityFooter && activePart && nextPart && (
                   <div className="lesson-part-footer">
                     {prevPart ? (
                       <button type="button" className="button button-ghost" onClick={() => goTo(prevPart.id)}>

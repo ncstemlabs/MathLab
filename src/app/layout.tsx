@@ -7,6 +7,7 @@ import "./lesson03.css";
 import "./lesson04.css";
 import "./lesson05.css";
 import "./lesson07.css";
+import "./lesson08.css";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 
